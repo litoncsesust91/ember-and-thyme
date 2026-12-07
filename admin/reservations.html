@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Manage Reservations | Ember &amp; Thyme</title>
+  <link rel="icon" href="/assets/ember.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/account/account.css">
+  <script type="module" src="/admin/reservations.js"></script>
+</head>
+<body class="customer-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="customer-header">
+    <div class="wrap customer-topbar">
+      <a class="wordmark" href="/admin/"><span>Ember &amp; Thyme Admin</span></a>
+      <a class="text-link" href="/admin/">Website editor / Sign in</a>
+    </div>
+  </header>
+  <main id="main" class="wrap customer-main">
+    <p class="eyebrow">Ember &amp; Thyme · Admin</p>
+    <h1>Reservations<span class="accent">.</span></h1>
+    <p id="staff-reservation-status" class="customer-status" role="status">Loading reservation requests…</p>
+    <noscript><p>Enable JavaScript to manage reservations.</p></noscript>
+
+    <div id="staff-reservations" hidden>
+      <section class="customer-panel" id="publish-invoice" aria-labelledby="publish-title" hidden>
+        <h2 id="publish-title">Publish an invoice</h2>
+        <p id="invoice-recipient"></p>
+        <p>Paste invoice JSON in the same format as the invoice skill. Do not include any payment card details.</p>
+        <form id="publish-invoice-form" method="post" autocomplete="off">
+          <label>Invoice JSON <textarea name="invoice" rows="8" maxlength="60000" required spellcheck="false"></textarea></label>
+          <label>Customer’s billing code <input name="recipientCode" maxlength="16" minlength="16" pattern="[0-9a-fA-F]{16}" required></label>
+          <label class="verify-recipient"><input type="checkbox" name="confirmRecipient" required> I verified the account belongs to the intended invoice recipient.</label>
+          <div class="customer-actions">
+            <button class="button button-primary" type="submit">Publish invoice</button>
+            <button class="button customer-secondary" type="button" id="cancel-invoice">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="customer-panel" aria-labelledby="staff-requests-title">
+        <h2 id="staff-requests-title">Requests</h2>
+        <p>Check seating availability before confirming. Contact guests directly to share the decision.</p>
+        <ul id="staff-reservation-list" class="customer-records"></ul>
+        <div class="customer-actions">
+          <button class="button customer-secondary" type="button" id="previous-reservations">Previous</button>
+          <button class="button customer-secondary" type="button" id="next-reservations">Next</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

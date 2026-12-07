@@ -326,6 +326,7 @@ function openEditor(state) {
     ? "Set a publish date to schedule a dish. Leave it blank to show the dish immediately."
     : "View dish details, including scheduled dishes.";
   document.querySelector("#editor-actions").hidden = !editMenu;
+  document.querySelector("#reservations-link").hidden = !["admin", "manager"].includes(viewer.role);
   renderCopy();
   renderCategories();
   dishFields.replaceChildren(...draft.dishes.map(buildDish));

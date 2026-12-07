@@ -1,0 +1,44 @@
+.customer-page { background: #f8f1e9; }
+.customer-header { background: var(--paper); border-bottom: 1px solid var(--line); }
+.customer-topbar, .customer-dashboard-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.customer-topbar { min-height: 72px; }
+.customer-main { max-width: 900px; padding-block: clamp(32px, 7vw, 80px); }
+.customer-main h1 { color: var(--ink); font-size: clamp(2.75rem, 8vw, 5.25rem); margin: .2em 0; }
+.customer-main h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.customer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.customer-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fffaf4;
+  padding: clamp(18px, 4vw, 32px);
+  overflow-wrap: anywhere;
+}
+#customer-dashboard { display: grid; gap: 1.25rem; }
+.customer-dashboard-bar nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+.customer-dashboard-bar nav a { text-decoration: underline; text-underline-offset: .2em; }
+.customer-panel p { color: var(--muted); margin-top: .5rem; }
+.customer-panel form { display: grid; gap: .8rem; margin-top: 1rem; }
+.customer-panel label { display: grid; gap: .25rem; font-size: .875rem; font-weight: 800; }
+.customer-panel input:not([type=checkbox]), .customer-panel textarea {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: .65rem;
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+}
+.customer-panel button { justify-self: start; }
+.customer-status { margin-block: .8rem; font-weight: 700; }
+.customer-status:empty { display: none; }
+.customer-status[data-error] { color: #9d3520; }
+.customer-records { list-style: none; padding: 0; margin: .8rem 0 0; }
+.customer-records li { padding-block: .65rem; border-top: 1px solid var(--line); }
+.customer-records a { display: inline-block; margin-top: .25rem; }
+.customer-records strong { display: block; }
+.customer-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.customer-secondary { color: var(--ink); border: 1px solid var(--line); background: #fff; }
+.customer-panel .verify-recipient { display: flex; align-items: baseline; gap: .5rem; }
+#staff-reservations { display: grid; gap: 1.25rem; }
+@media (max-width: 650px) { .customer-grid { grid-template-columns: 1fr; } }

@@ -16,3 +16,5 @@ description: Generate a printable USD invoice for Ember & Thyme catering, privat
 4. Return the invoice path and the calculated total. Open the HTML in a browser and choose **Print → Save as PDF** when a PDF is needed. Keep customer details in local invoice files, and send an invoice only when explicitly requested.
 
 The renderer calculates line totals, subtotal, and total from the input. It does not assign invoice numbers or replace an existing output file.
+
+To publish to a customer account instead, prepare the invoice JSON for an admin or manager to enter in **Reservations & invoices**. The staff member must choose a confirmed account reservation and verify the billing code provided by the customer. Do not include card details. Keep any offline invoice files private; the standalone renderer creates a readable HTML export.
