@@ -59,7 +59,8 @@
 .wide-field { grid-column: 1 / -1; }
 .check-field { display: flex; align-items: center; gap: 7px; align-self: center; }
 .check-field input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); }
-.category-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; }
+.admin-primary-menu { margin-bottom: 10px; overflow-wrap: anywhere; color: var(--muted); font-size: 14px; }
+.category-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; align-items: end; gap: 10px; }
 .category-row .button { min-height: 42px; }
 .dish-count, .dish-state { font-size: 11px; font-weight: 800; letter-spacing: 0; }
 .dish-count { display: inline-block; vertical-align: middle; padding: 3px 7px; border-radius: 15px; background: #f8e7dc; color: var(--accent); }
@@ -80,7 +81,7 @@
 .team-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .team-actions .button { min-height: 40px; }
 #dashboard[data-edit-website="false"] #site-copy [data-upload-action],
-#dashboard[data-edit-menu="false"] :is(#add-category, #add-dish, #categories .remove-button, #dishes .remove-button, #dishes [data-upload-action]) { display: none; }
+#dashboard[data-edit-menu="false"] :is(#add-menu, #add-category, #add-dish, #menus .remove-button, #categories .remove-button, #dishes .remove-button, #dishes [data-upload-action]) { display: none; }
 
 @media (max-width: 760px) {
   .admin-intro { flex-wrap: wrap; align-items: start; }
@@ -97,6 +98,7 @@
   .admin-topbar .wordmark { font-size: 16px; }
   .admin-topbar .wordmark img { width: 28px; height: 28px; }
   .edit-group-body, .image-editor { grid-template-columns: 1fr; }
+  .category-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .image-preview { width: 110px; }
   .editor-actions { flex-wrap: wrap; }
   .editor-actions .button { width: 100%; }

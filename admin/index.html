@@ -53,8 +53,10 @@
       <div class="admin-layout">
         <nav class="admin-section-nav" aria-label="Editor sections">
           <a href="#site-copy"><span>01</span> Website copy &amp; photos</a>
-          <a href="#categories"><span>02</span> Menu categories</a>
-          <a href="#dishes"><span>03</span> Dishes</a>
+          <a href="#menus"><span>02</span> Menus</a>
+          <a href="#categories"><span>03</span> Menu categories</a>
+          <a href="#dishes"><span>04</span> Dishes</a>
+          <a href="#return-policy">Return policy</a>
           <a href="/admin/reservations" id="reservations-link" hidden>Reservations &amp; invoices</a>
           <a href="#team" id="team-link" hidden>Team accounts</a>
           <a href="#my-account">My account</a>
@@ -72,6 +74,14 @@
                 <div id="copy-groups" class="editor-list"></div>
               </fieldset>
             </section>
+            <section id="menus" class="editor-panel" aria-labelledby="menus-title">
+              <div class="panel-heading">
+                <div><h2 id="menus-title">Menus</h2><p id="menus-intro">Add a named menu, then assign categories to it below.</p></div>
+                <button class="button admin-secondary" id="add-menu" type="button">+ Menu</button>
+              </div>
+              <p class="admin-primary-menu">Primary menu: <strong id="primary-menu-name"></strong></p>
+              <div id="menu-fields" class="editor-list"></div>
+            </section>
             <section id="categories" class="editor-panel" aria-labelledby="categories-title">
               <div class="panel-heading">
                 <div><h2 id="categories-title">Menu categories</h2><p id="category-intro">Rename the menu tabs or add a category.</p></div>
@@ -85,6 +95,19 @@
                 <button class="button admin-secondary" id="add-dish" type="button">+ Dish</button>
               </div>
               <div id="dish-fields" class="editor-list"></div>
+            </section>
+            <section id="return-policy" class="editor-panel" aria-labelledby="return-policy-title">
+              <div class="panel-heading">
+                <div>
+                  <h2 id="return-policy-title">Return policy</h2>
+                  <p id="return-policy-intro"></p>
+                </div>
+                <a href="/return-policy" class="text-link" target="_blank" rel="noopener">View published policy ↗</a>
+              </div>
+              <fieldset id="return-policy-fields" class="edit-group-body inner-fields">
+                <legend class="sr-only">Return policy sections</legend>
+                <div id="return-policy-copy" class="editor-list wide-field"></div>
+              </fieldset>
             </section>
           </fieldset>
           <div class="editor-actions" id="editor-actions">

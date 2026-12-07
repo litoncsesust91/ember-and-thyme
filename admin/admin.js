@@ -5,8 +5,11 @@ const logout = document.querySelector("#logout");
 const editor = document.querySelector("#editor");
 const editorFields = document.querySelector("#editor-fields");
 const websiteFields = document.querySelector("#copy-fields");
+const returnPolicyFields = document.querySelector("#return-policy-fields");
 const save = document.querySelector("#save");
 const editorStatus = document.querySelector("#editor-status");
+const menuFields = document.querySelector("#menu-fields");
+const primaryMenuName = document.querySelector("#primary-menu-name");
 const categoryFields = document.querySelector("#category-fields");
 const dishFields = document.querySelector("#dish-fields");
 const dateInBrooklyn = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", dateStyle: "short" });
@@ -17,7 +20,7 @@ const copyGroups = [
     ["heroDescription", "Intro text", true], ["heroLocation", "Location label"],
   ] },
   { name: "Menu & new dishes", fields: [
-    ["menuLabel", "Menu name"], ["menuHeading", "Menu heading"], ["menuDescription", "Menu intro", true],
+    ["menuLabel", "Primary menu name"], ["menuHeading", "Menu heading"], ["menuDescription", "Menu intro", true],
     ["menuNote", "Menu dietary note", true], ["featuredHeading", "New dishes heading"], ["featuredDescription", "New dishes intro", true],
   ] },
   { name: "About the restaurant", images: [
@@ -52,6 +55,7 @@ function status(element, message, error = false) {
 function updateControls() {
   editorFields.disabled = busy || !viewer?.permissions.editMenu;
   websiteFields.disabled = !viewer?.permissions.editWebsite;
+  returnPolicyFields.disabled = viewer?.role !== "admin";
   save.disabled = busy || !dirty;
   logout.disabled = busy;
 }
@@ -207,7 +211,7 @@ function renderCopy() {
   container.replaceChildren(...copyGroups.map((group) => {
     const { details, body } = editGroup(group.name);
     for (const [key, label, multiline] of group.fields) {
-      body.append(field(label, draft.copy, key, { multiline }));
+        body.append(field(label, draft.copy, key, { multiline, onEdit: key === "menuLabel" ? syncMenuPickers : undefined }));
     }
     for (const [key, label] of group.images ?? []) {
       body.append(photoField(label, draft.images[key]));
@@ -224,8 +228,73 @@ function renderCopy() {
   }));
 }
 
+function renderReturnPolicy() {
+  const options = { multiline: true, max: 2000 };
+  document.querySelector("#return-policy-copy").replaceChildren(
+    field("Reservation changes and cancellations", draft.returnPolicy, "reservations", options),
+    field("Deposits and refunds", draft.returnPolicy, "refunds", options),
+    field("Order issues", draft.returnPolicy, "orderIssues", options),
+  );
+}
+
+function menuOptions() {
+  return [{ id: "", name: draft.copy.menuLabel.trim() || "Primary menu" }, ...draft.additionalMenus];
+}
+
+function menuName(menu) {
+  return menu.name.trim() || "Unnamed menu";
+}
+
+function prepareMenuPicker(picker, selected) {
+  picker.replaceChildren(...menuOptions().map((menu) => new Option(menuName(menu), menu.id)));
+  picker.value = selected;
+}
+
+function syncMenuPickers() {
+  primaryMenuName.textContent = menuOptions()[0].name;
+  categoryFields.querySelectorAll("[data-menu-picker]").forEach((picker) => prepareMenuPicker(picker, picker.value));
+  syncCategoryPickers();
+}
+
+function buildMenu(menu) {
+  const { details, body, name } = editGroup(menuName(menu));
+  body.append(
+    field("Menu name", menu, "name", {
+      max: 60, wide: true, onEdit() {
+        name.textContent = menuName(menu);
+        syncMenuPickers();
+      },
+    }),
+    field("Menu introduction", menu, "description", { multiline: true, required: false }),
+    button("Remove menu", "remove-button wide-field", () => {
+      if (draft.categories.some((category) => category.menuId === menu.id)) {
+        return editError(new Error("Move this menu’s categories to another menu before removing it."));
+      }
+      draft.additionalMenus = draft.additionalMenus.filter(({ id }) => id !== menu.id);
+      details.remove();
+      syncMenuPickers();
+      markDirty();
+    }),
+  );
+  return details;
+}
+
 function prepareCategoryPicker(picker, selected) {
-  picker.replaceChildren(...draft.categories.map(({ id, name }) => new Option(name || "Unnamed category", id)));
+  const option = ({ id, name }) => new Option(name || "Unnamed category", id);
+  if (!draft.additionalMenus.length) {
+    picker.replaceChildren(...draft.categories.map(option));
+  } else {
+    const groups = [];
+    for (const menu of menuOptions()) {
+      const categories = draft.categories.filter((category) => category.menuId === menu.id);
+      if (!categories.length) continue;
+      const group = element("optgroup");
+      group.label = menuName(menu);
+      group.append(...categories.map(option));
+      groups.push(group);
+    }
+    picker.replaceChildren(...groups);
+  }
   picker.value = selected;
 }
 
@@ -236,8 +305,17 @@ function syncCategoryPickers() {
 function renderCategories() {
   categoryFields.replaceChildren(...draft.categories.map((category) => {
     const row = element("div", "category-row");
+    const picker = element("select");
+    picker.dataset.menuPicker = "";
+    prepareMenuPicker(picker, category.menuId);
+    picker.addEventListener("change", () => {
+      category.menuId = picker.value;
+      syncCategoryPickers();
+      markDirty();
+    });
     row.append(
       field("Category name", category, "name", { max: 60, onEdit: syncCategoryPickers }),
+      labelFor("Menu", picker),
       button("Remove", "remove-button", () => {
         if (draft.categories.length === 1) return editError(new Error("Keep at least one menu category."));
         if (draft.dishes.some((dish) => dish.categoryId === category.id)) {
@@ -315,19 +393,27 @@ function openEditor(state) {
   document.querySelector("#viewer-badge").textContent = `${viewer.username} · ${roleLabels[viewer.role]}`;
   document.querySelector("#editor-intro").textContent = editWebsite
     ? "Edit website content and publish menu changes."
-    : editMenu ? "Edit menu categories and dishes. Website copy and photos are read-only."
+    : editMenu ? "Edit menus, categories, and dishes. Website copy and photos are read-only."
       : "Review website content and the menu. Staff accounts have read-only access.";
   document.querySelector("#copy-intro").textContent = editWebsite
     ? "Change the public headings, descriptions, images, and contact details."
     : "View the current headings, descriptions, images, and contact details.";
   document.querySelector("#category-intro").textContent = editMenu
-    ? "Rename the menu tabs or add a category." : "View the categories shown on the menu.";
+    ? "Add categories or assign them to a menu. Dishes follow their category." : "View which menu each category belongs to.";
+  document.querySelector("#menus-intro").textContent = editMenu
+    ? "Add a named menu, then assign categories to it below." : "View the menus shown on the website.";
   document.querySelector("#dish-intro").textContent = editMenu
     ? "Set a publish date to schedule a dish. Leave it blank to show the dish immediately."
     : "View dish details, including scheduled dishes.";
+  document.querySelector("#return-policy-intro").textContent = viewer.role === "admin"
+    ? "Edit the public policy. Use blank lines between paragraphs, then select Publish changes."
+    : "Only admins can publish changes to this policy.";
   document.querySelector("#editor-actions").hidden = !editMenu;
   document.querySelector("#reservations-link").hidden = !["admin", "manager"].includes(viewer.role);
   renderCopy();
+  renderReturnPolicy();
+  primaryMenuName.textContent = menuOptions()[0].name;
+  menuFields.replaceChildren(...draft.additionalMenus.map(buildMenu));
   renderCategories();
   dishFields.replaceChildren(...draft.dishes.map(buildDish));
   updateDishCount();
@@ -353,9 +439,21 @@ function showLogin(message = "") {
   loginForm.elements.password.focus();
 }
 
+document.querySelector("#add-menu").addEventListener("click", () => {
+  if (draft.additionalMenus.length >= 12) return editError(new Error("Keep up to 12 additional menus."));
+  const menu = { id: crypto.randomUUID(), name: "", description: "" };
+  draft.additionalMenus.push(menu);
+  const details = buildMenu(menu);
+  details.open = true;
+  menuFields.append(details);
+  syncMenuPickers();
+  markDirty();
+  details.querySelector("input").focus();
+});
+
 document.querySelector("#add-category").addEventListener("click", () => {
-  if (draft.categories.length >= 24) return editError(new Error("The menu can hold up to 24 categories."));
-  draft.categories.push({ id: crypto.randomUUID(), name: "" });
+  if (draft.categories.length >= 24) return editError(new Error("Keep up to 24 categories across all menus."));
+  draft.categories.push({ id: crypto.randomUUID(), name: "", menuId: "" });
   renderCategories();
   syncCategoryPickers();
   markDirty();

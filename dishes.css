@@ -1,0 +1,64 @@
+.catalog-header { border-bottom: 1px solid var(--line); }
+.catalog-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px 24px;
+  padding-block: 18px;
+}
+.catalog-hero { background: #f3e9de; padding-block: clamp(32px, 6vw, 76px); }
+.catalog-hero h1 { margin: .12em 0; font-size: clamp(2.9rem, 7vw, 5.6rem); }
+.catalog-hero p:not(.eyebrow) { max-width: 56ch; color: var(--muted); }
+.catalog-layout { padding-block: clamp(28px, 5vw, 60px); }
+#dish-results-title { margin-bottom: 20px; color: var(--muted); font-size: clamp(1.15rem, 3vw, 1.45rem); }
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: clamp(12px, 2vw, 20px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.catalog-card {
+  height: 100%;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  overflow-wrap: anywhere;
+}
+.catalog-label { margin-bottom: 10px; color: var(--accent); font-size: .75rem; font-weight: 800; }
+.catalog-card-body { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.catalog-card-body > div:first-child { min-width: 0; }
+.catalog-card h3 { margin: 0; font-size: 1.17rem; line-height: 1.25; }
+.catalog-card-body p { margin-top: 6px; color: var(--muted); font-size: .875rem; }
+.catalog-card-body .catalog-price { color: var(--accent); font-weight: 800; }
+.catalog-photo { flex: 0 0 58px; overflow: hidden; border-radius: 8px; }
+.catalog-photo img { width: 58px; height: 58px; object-fit: cover; }
+.dish-pagination { margin-top: clamp(24px, 5vw, 42px); }
+.dish-pagination ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.dish-pagination :is(a, span) {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  font-size: .875rem;
+  font-weight: 750;
+}
+.dish-pagination a:hover { border-color: var(--accent); color: var(--accent); }
+.dish-pagination [aria-current="page"] { border-color: var(--accent); background: var(--accent); color: var(--white); }
+.dish-pagination [aria-disabled="true"], .dish-pagination .page-gap { color: var(--muted); }

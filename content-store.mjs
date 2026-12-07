@@ -35,7 +35,31 @@ function image(value, label, required = true) {
   return { src, alt };
 }
 
-function normalize(content) {
+function normalizeReturnPolicy(input) {
+  const keys = Object.keys(defaults.returnPolicy);
+  validate(input && typeof input === "object" && !Array.isArray(input)
+    && Object.keys(input).every((key) => keys.includes(key)), "Send only the return policy sections.");
+  return Object.fromEntries(keys.map((key) => {
+    const section = text(input[key], "Each return policy section", 2000).replace(/\r\n?/g, "\n");
+    validate(!/[\p{Cc}&&[^\n\t]]/v.test(section), "Use plain text in the return policy.");
+    return [key, section];
+  }));
+}
+
+function normalizeMenus(input, primaryName) {
+  validate(Array.isArray(input) && input.length <= 12, "Keep up to 12 additional menus.");
+  const menus = input.map((menu) => ({
+    id: identifier(menu?.id, "menu ID"),
+    name: text(menu.name, "Menu name", 60),
+    description: text(menu.description === undefined ? "" : menu.description, "Menu description", 300, false),
+  }));
+  validate(new Set(menus.map(({ id }) => id)).size === menus.length, "Menu IDs must be unique.");
+  const names = [primaryName, ...menus.map(({ name }) => name)];
+  validate(new Set(names.map((name) => name.toLowerCase())).size === names.length, "Give each menu a different name.");
+  return menus;
+}
+
+function normalize(content, previous = defaults) {
   const copy = Object.fromEntries(Object.keys(defaults.copy).map((key) => [
     key, text(content?.copy?.[key], key.replace(/[A-Z]/g, (character) => ` ${character.toLowerCase()}`), 300),
   ]));
@@ -47,15 +71,23 @@ function normalize(content) {
   };
   validate(/^\+?[\d(). -]+$/.test(contact.phone) && contact.phone.replace(/\D/g, "").length >= 7, "Enter a valid phone number.");
   validate(/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(contact.email), "Enter a valid email address.");
+  const returnPolicy = normalizeReturnPolicy(content.returnPolicy === undefined ? previous.returnPolicy : content.returnPolicy);
+  const additionalMenus = normalizeMenus(
+    content.additionalMenus === undefined ? previous.additionalMenus : content.additionalMenus, copy.menuLabel,
+  );
+  const menuIds = new Set(additionalMenus.map(({ id }) => id));
   const images = Object.fromEntries(Object.keys(defaults.images).map((key) => [
     key, image(content.images?.[key], key.replace(/[A-Z]/g, (character) => ` ${character.toLowerCase()}`)),
   ]));
 
   validate(Array.isArray(content.categories) && content.categories.length >= 1 && content.categories.length <= 24, "Keep between 1 and 24 menu categories.");
-  const categories = content.categories.map((category) => ({
-    id: identifier(category?.id, "category ID"),
-    name: text(category?.name, "Category name", 60),
-  }));
+  const previousAssignments = new Map(previous.categories.map(({ id, menuId }) => [id, menuId]));
+  const categories = content.categories.map((category) => {
+    const id = identifier(category?.id, "category ID");
+    const menuId = category.menuId === undefined ? (previousAssignments.get(id) ?? "") : category.menuId;
+    validate(menuId === "" || menuIds.has(menuId), "Choose an existing menu for each category.");
+    return { id, name: text(category.name, "Category name", 60), menuId };
+  });
   const categoryIds = new Set(categories.map((category) => category.id));
   validate(categoryIds.size === categories.length, "Menu category IDs must be unique.");
 
@@ -86,7 +118,7 @@ function normalize(content) {
     };
   });
   validate(new Set(dishes.map((dish) => dish.id)).size === dishes.length, "Dish IDs must be unique.");
-  return { copy, contact, images, categories, dishes };
+  return { copy, contact, returnPolicy, images, additionalMenus, categories, dishes };
 }
 
 function hash(data) {
@@ -133,7 +165,7 @@ export async function openContentStore(directory) {
     save(update, authorize) {
       const write = writes.then(async () => {
         if (update?.revision !== revision) throw new RequestError(409, "Someone saved newer changes. Reload the editor before saving again.");
-        const next = normalize(update.content);
+        const next = normalize(update.content, content);
         authorize?.(next, content);
         const images = [...Object.values(next.images), ...next.dishes.map((dish) => dish.image)];
         const files = new Set(images.map(({ src }) => src).filter((src) => src.startsWith("/uploads/")));

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Dishes | Ember &amp; Thyme</title>
+  <meta name="description" content="Browse all current Ember &amp; Thyme dishes, with prices and descriptions from every menu.">
+  <!-- page metadata -->
+  <link rel="icon" href="/assets/ember.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/dishes.css">
+  <script src="/dish-pagination.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="catalog-header">
+    <div class="wrap catalog-topbar">
+      <a class="wordmark" href="/">
+        <img src="/assets/ember.svg" alt="" width="37" height="37">
+        <span>ember<span class="ampersand">&amp;</span>thyme<span class="brand-period">.</span></span>
+        <span class="sr-only"> home</span>
+      </a>
+      <a class="text-link" href="/#menu">Back to menus</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="catalog-hero">
+      <div class="wrap">
+        <p class="eyebrow">From the Ember &amp; Thyme kitchen</p>
+        <h1>All dishes<span class="accent">.</span></h1>
+        <p>Explore every dish we’re serving right now, across all our menus.</p>
+      </div>
+    </div>
+
+    <div class="wrap catalog-layout">
+      <p id="dish-pagination-status" class="sr-only" role="status"></p>
+      <!-- dish results -->
+    </div>
+  </main>
+</body>
+</html>

@@ -18,14 +18,14 @@ document.querySelectorAll("[data-image]").forEach((element) => {
 });
 
 document.querySelectorAll('a[data-contact="email"]').forEach((link) => { link.href = contact.emailHref; });
+document.querySelectorAll("[data-policy]").forEach((element) => {
+  element.textContent = restaurantContent.returnPolicy[element.dataset.policy];
+});
 
-const menu = document.querySelector(".menu-tabs");
+const menu = document.querySelector(".menu-catalog");
 if (menu) {
-  const { categories, dishes } = restaurantContent;
-  const { tabs, panels } = restaurantMarkup.dinnerMenu(categories, dishes);
-  menu.innerHTML = tabs;
-  document.querySelector(".menu-panels").innerHTML = panels;
-  document.querySelector(".dish-grid").innerHTML = restaurantMarkup.featuredDishes(dishes);
+  menu.innerHTML = restaurantMarkup.restaurantMenus(restaurantContent);
+  document.querySelector(".dish-grid").innerHTML = restaurantMarkup.featuredDishes(restaurantContent.dishes);
   document.querySelectorAll("[data-phone-link]").forEach((link) => { link.href = contact.phoneHref; });
   document.querySelector("[data-directions]").href = contact.directionsHref;
   const map = document.querySelector(".visit-map-panel");

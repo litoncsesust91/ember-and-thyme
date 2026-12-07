@@ -1,11 +1,16 @@
 import defaults from "./content.js";
 import markup from "./restaurant-markup.js";
 
-const { escapeHtml, contactDetails, featuredDishes, dinnerMenu } = markup;
-export const publicPages = new Map([["/", "index.html"], ["/about", "about.html"], ["/privacy", "privacy.html"]]);
+const { escapeHtml, contactDetails, featuredDishes, restaurantMenus } = markup;
+export const publicPages = new Map([
+  ["/", "index.html"], ["/about", "about.html"], ["/privacy", "privacy.html"], ["/return-policy", "return-policy.html"],
+  ["/dishes", "dishes.html"],
+]);
 export const publicPageRedirects = new Map([
   ["/index.html", "/"], ["/about.html", "/about"], ["/about/", "/about"],
   ["/privacy.html", "/privacy"], ["/privacy/", "/privacy"],
+  ["/return-policy.html", "/return-policy"], ["/return-policy/", "/return-policy"],
+  ["/dishes.html", "/dishes"], ["/dishes/", "/dishes"],
 ]);
 
 export function configuredSiteUrl(value) {
@@ -40,14 +45,15 @@ function pageMetadata(path, content, siteUrl) {
 
 export function renderPublicPage(template, path, content, siteUrl) {
   const contact = contactDetails(content.contact);
+  const text = { copy: content.copy, contact, policy: content.returnPolicy };
   let html = template
     .replace(/^[ \t]*<([a-z]+)\b[^>]*\bdata-offline[^>]*>.*?<\/\1>\r?\n/gm, "")
-    .replace(/href="(about|privacy)\.html(?=[#"])/g, 'href="/$1')
+    .replace(/href="(about|privacy|return-policy)\.html(?=[#"])/g, 'href="/$1')
     .replace(/href="index\.html(?=[#"])/g, 'href="/')
     .replace(/<!-- page metadata -->/, () => pageMetadata(path, content, siteUrl))
-    .replace(/(<([a-z][a-z0-9]*)\b[^<>]*\bdata-(copy|contact)="([a-zA-Z]+)"[^<>]*>)[^<]*(<\/\2>)(<span class="accent">\.<\/span>)?/g,
+    .replace(/(<([a-z][a-z0-9]*)\b[^<>]*\bdata-(copy|contact|policy)="([a-zA-Z]+)"[^<>]*>)[^<]*(<\/\2>)(<span class="accent">\.<\/span>)?/g,
       (_, opening, tag, source, key, closing, suffix = "") => {
-        const value = source === "copy" ? content.copy[key] : contact[key];
+        const value = text[source][key];
         const punctuation = /[.!?]$/.test(value) ? "" : suffix;
         return `${opening}${escapeHtml(value)}${closing}${punctuation}`;
       })
@@ -55,11 +61,9 @@ export function renderPublicPage(template, path, content, siteUrl) {
     .replace(/<a\b[^>]*\bdata-contact="email"[^>]*>/g, (tag) => setAttributes(tag, { href: contact.emailHref }));
 
   if (path === "/") {
-    const { tabs, panels } = dinnerMenu(content.categories, content.dishes);
     html = html
       .replace(/<!-- featured dishes -->/, () => featuredDishes(content.dishes))
-      .replace(/<!-- menu tabs -->/, () => tabs)
-      .replace(/<!-- menu panels -->/, () => panels)
+      .replace(/<!-- restaurant menus -->/, () => restaurantMenus(content))
       .replace(/<a\b[^>]*\bdata-phone-link[^>]*>/g, (tag) => setAttributes(tag, { href: contact.phoneHref }))
       .replace(/<a\b[^>]*\bdata-directions[^>]*>/g, (tag) => setAttributes(tag, { href: contact.directionsHref }))
       .replace(/<div\b[^>]*class="visit-map-panel"[^>]*>/g,

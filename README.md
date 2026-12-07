@@ -18,7 +18,7 @@ Sign in as `admin` with the initial password shown on first startup. Set `ADMIN_
 
 ## Team access
 
-| Role | View dashboard | Publish dishes and categories | Publish website copy, contact details, and site photos | Manage accounts |
+| Role | View dashboard | Publish menus, categories, and dishes | Publish website copy, contact details, and site photos | Manage accounts |
 | --- | --- | --- | --- | --- |
 | Admin | Yes | Yes | Yes | Yes |
 | Manager | Yes | Yes | Yes | — |
@@ -30,8 +30,10 @@ Admins can create accounts, change roles, reset passwords, and deactivate accoun
 ## Edit and publish
 
 - **Website copy & photos:** Edit public headings, menu name, descriptions, photos, and contact details. Use **About the restaurant** to edit the homepage About section and the full About page. An address change also updates the Google Map.
-- **Menu categories:** Rename or add categories. Move their dishes before removing a category.
+- **Menus:** Add a named menu and optional introduction. Assign categories to it under **Menu categories**, then publish. Guests can switch between menus on the homepage.
+- **Menu categories:** Rename, add, or move categories between menus. Dishes follow their category. Move the dishes before removing a category, and move the categories before removing a menu.
 - **Dishes:** Add, edit, and remove dishes with prices, descriptions, and photos. Check **Show in New Dishes** to feature a dish. A future publish date keeps it off the public site until that date in New York; leaving the date blank makes it available immediately.
+- **Return policy:** An admin can edit reservation changes, deposits and refunds, and order issues. Select **Publish changes** to update `/return-policy` for guests.
 - Select **Publish changes** to put your edits live. Photos support JPEG, PNG, and WebP up to 5 MB each.
 
 The `data/` folder stores published content, uploaded photos, and account records. Keep it on persistent storage, restrict access to it, and back it up together. Opening `index.html` directly shows the default offline preview; use the running server to see published edits.
@@ -60,6 +62,8 @@ For production, set `SITE_URL` to the exact public HTTPS origin, set `SECURE_COO
 ## Search and sharing
 
 Public pages render their published content in HTML, including the homepage menu. Set `SITE_URL` to the public origin (for example, `https://www.example.com`) to add canonical URLs, social preview images, and `/sitemap.xml`. The admin dashboard is marked `noindex`.
+
+`/dishes` lists current dishes from all menus, 12 per page. Links such as `/dishes?page=2` can be bookmarked and work without JavaScript.
 
 ## Privacy notice
 

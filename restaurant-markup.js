@@ -52,9 +52,11 @@ const restaurantMarkup = (() => {
     }).join("\n");
   }
 
-  function dinnerMenu(categories, dishes) {
+  function categoryMenu(categories, dishes, hasMenuHeading) {
     const tabs = [];
     const panels = [];
+    const categoryHeading = hasMenuHeading ? "h4" : "h3";
+    const dishHeading = hasMenuHeading ? "h5" : "h4";
     for (const category of categories) {
       const id = escapeHtml(category.id);
       const name = escapeHtml(category.name);
@@ -62,18 +64,40 @@ const restaurantMarkup = (() => {
       const items = dishes.filter((dish) => dish.categoryId === category.id);
       const list = items.map((dish) => {
         const photo = dish.image.src ? dishImage(dish.image) : "";
-        return `<li${photo ? ' class="has-photo"' : ""}>${photo}<h4>${escapeHtml(dish.name)}</h4>
+        return `<li${photo ? ' class="has-photo"' : ""}>${photo}<${dishHeading}>${escapeHtml(dish.name)}</${dishHeading}>
           <span class="menu-price">${priceLabel(dish.price)}</span><p>${escapeHtml(dish.description)}</p></li>`;
       }).join("\n");
       panels.push(`<section class="menu-panel" id="menu-${id}">
-        <h3 class="menu-category">${name}</h3>
+        <${categoryHeading} class="menu-category">${name}</${categoryHeading}>
         ${list ? `<ul class="menu-list">${list}</ul>` : '<p class="menu-note">More dishes coming soon.</p>'}
       </section>`);
     }
-    return { tabs: tabs.join("\n"), panels: panels.join("\n") };
+    if (!tabs.length) return '<p class="menu-note">Menu items coming soon.</p>';
+    return `<div class="menu-tabs" role="tablist" aria-label="Menu categories" hidden>${tabs.join("\n")}</div>
+      <div class="menu-panels">${panels.join("\n")}</div>`;
   }
 
-  return { escapeHtml, contactDetails, featuredDishes, dinnerMenu };
+  function restaurantMenus({ copy, additionalMenus, categories, dishes }) {
+    if (!additionalMenus.length) return categoryMenu(categories, dishes, false);
+    const menus = [{ id: "", name: copy.menuLabel, description: "" }, ...additionalMenus];
+    const tabs = [];
+    const panels = [];
+    for (const menu of menus) {
+      const id = menu.id ? `restaurant-menu-extra-${escapeHtml(menu.id)}` : "restaurant-menu-main";
+      const name = escapeHtml(menu.name);
+      const description = menu.description ? `<p>${escapeHtml(menu.description)}</p>` : "";
+      const assigned = categories.filter((category) => (category.menuId ?? "") === menu.id);
+      tabs.push(`<button type="button" id="choose-${id}" role="tab" aria-controls="${id}">${name}</button>`);
+      panels.push(`<section class="menu-collection" id="${id}" aria-labelledby="heading-${id}">
+        <div class="menu-collection-heading"><h3 id="heading-${id}">${name}</h3>${description}</div>
+        ${categoryMenu(assigned, dishes, true)}
+      </section>`);
+    }
+    return `<div class="menu-tabs menu-choices" role="tablist" aria-label="Restaurant menus" hidden>${tabs.join("\n")}</div>
+      ${panels.join("\n")}`;
+  }
+
+  return { escapeHtml, contactDetails, dishImage, priceLabel, featuredDishes, restaurantMenus };
 })();
 
 if (typeof module !== "undefined") module.exports = restaurantMarkup;

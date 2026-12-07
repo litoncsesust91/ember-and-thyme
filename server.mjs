@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 import { accountProfile, openAccountStore } from "./accounts.mjs";
 import { openContentStore } from "./content-store.mjs";
+import { renderDishCatalog } from "./dish-catalog.mjs";
 import { customerRoutes } from "./customer/routes.mjs";
 import { staffReservations } from "./customer/staff-routes.mjs";
 import { openCustomerStore } from "./customer/store.mjs";
@@ -43,7 +44,8 @@ const accountRequestLimit = 8192;
 
 const staticFiles = new Map([
   ["/styles.css", "styles.css"], ["/site.js", "site.js"], ["/script.js", "script.js"],
-  ["/privacy.css", "privacy.css"], ["/visit-map.js", "visit-map.js"],
+  ["/policy.css", "policy.css"], ["/visit-map.js", "visit-map.js"],
+  ["/dishes.css", "dishes.css"], ["/dish-pagination.js", "dish-pagination.js"],
   ["/restaurant.js", "restaurant.js"], ["/restaurant-markup.js", "restaurant-markup.js"],
   ["/reservation.js", "reservation.js"], ["/reservations/seating.mjs", "reservations/seating.mjs"],
   ["/account/account.css", "account/account.css"], ["/account/account.js", "account/account.js"], ["/customer/api.js", "customer/api.js"],
@@ -154,7 +156,10 @@ async function adminRequest(req, res, path) {
         const current = requireViewer(token);
         requirePermission(current, "editMenu", "Your account has read-only access.");
         if (!current.permissions.editWebsite && ["copy", "contact", "images"].some((key) => !isDeepStrictEqual(next[key], previous[key]))) {
-          throw new RequestError(403, "Supervisors can publish menu categories and dishes only.");
+          throw new RequestError(403, "Supervisors can publish menus, categories, and dishes only.");
+        }
+        if (current.role !== "admin" && !isDeepStrictEqual(next.returnPolicy, previous.returnPolicy)) {
+          throw new RequestError(403, "Only admins can publish the return policy.");
         }
       });
       return json(res, 200, published);
@@ -188,8 +193,12 @@ async function route(req, res) {
   const redirect = publicPageRedirects.get(path);
   if (redirect) return send(res, 308, undefined, { Location: `${redirect}${search}` });
   if (publicPages.has(path)) {
+    const content = store.publicContent();
+    const catalog = path === "/dishes" ? renderDishCatalog(content, url.searchParams) : null;
+    if (catalog?.redirect) return send(res, 302, undefined, { Location: catalog.href, "Cache-Control": "no-store" });
     const template = await readFile(join(root, publicPages.get(path)), "utf8");
-    const html = renderPublicPage(template, path, store.publicContent(), siteUrl);
+    let html = renderPublicPage(template, catalog?.href ?? path, content, siteUrl);
+    if (catalog) html = html.replace("<!-- dish results -->", () => catalog.html);
     return send(res, 200, head ? undefined : html, {
       "Content-Type": types[".html"],
       "Content-Length": Buffer.byteLength(html),

@@ -33,6 +33,11 @@ const restaurantContent = {
     phone: "(718) 555-0142",
     email: "hello@emberandthyme.example",
   },
+  returnPolicy: {
+    reservations: "Please contact us as soon as possible if you need to change or cancel a reservation. We do not take payment when you request a table online.",
+    refunds: "For deposits, prepaid bookings, or private events, the terms agreed at the time of booking apply. To ask about a refund, contact us with your booking details or invoice number.",
+    orderIssues: "If an order is missing an item, incorrect, or otherwise not as expected, please let us know as soon as possible so we can review it. This policy does not limit any rights you have under applicable law.",
+  },
   images: {
     // Adam Bartoszewicz: https://unsplash.com/photos/U9hAM8uNMAE
     hero: { src: "assets/table-wide.webp", alt: "" },
@@ -45,6 +50,7 @@ const restaurantContent = {
     // engin akyurt: https://unsplash.com/photos/BQSFv7b47CU
     aboutKitchen: { src: "assets/about-kitchen.webp", alt: "A cook carrying grilled steak on a wooden serving board" },
   },
+  additionalMenus: [],
   categories: [
     { id: "starters", name: "Small Plates" },
     { id: "mains", name: "Mains" },
