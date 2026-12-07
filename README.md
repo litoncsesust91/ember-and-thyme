@@ -63,7 +63,7 @@ For production, set `SITE_URL` to the exact public HTTPS origin, set `SECURE_COO
 
 Public pages render their published content in HTML, including the homepage menu. Set `SITE_URL` to the public origin (for example, `https://www.example.com`) to add canonical URLs, social preview images, and `/sitemap.xml`. The admin dashboard is marked `noindex`.
 
-`/dishes` lists current dishes from all menus, 12 per page. Links such as `/dishes?page=2` can be bookmarked and work without JavaScript.
+`/dishes` lists current dishes from all menus, 12 per page. Guests can search names and descriptions, filter by menu or category, and sort by name or price. The URL preserves the selections and works without JavaScript.
 
 ## Privacy notice
 

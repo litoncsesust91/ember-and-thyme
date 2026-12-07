@@ -11,6 +11,19 @@ const builtInImages = new Set([
 const imageTypes = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
 const uploadNamePattern = /^[0-9a-f]{64}\.(jpg|png|webp)$/;
 const dateInBrooklyn = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", dateStyle: "short" });
+const dishPhotoDefaultsVersion = 1;
+const newDefaultDishPhotos = new Map(defaults.dishes.filter(({ featured }) => !featured).map((dish) => [dish.id, dish]));
+
+function restoreLegacyDishPhotos(saved) {
+  if (saved.dishPhotoDefaultsVersion === dishPhotoDefaultsVersion || !Array.isArray(saved.dishes)) return saved.dishes;
+  return saved.dishes.map((dish) => {
+    const original = newDefaultDishPhotos.get(dish?.id);
+    if (original && dish.image?.src === "" && dish.name === original.name && dish.description === original.description) {
+      return { ...dish, image: original.image };
+    }
+    return dish;
+  });
+}
 
 function validate(condition, message) {
   if (!condition) throw new RequestError(400, message);
@@ -147,6 +160,7 @@ export async function openContentStore(directory) {
       ...saved,
       copy: { ...defaults.copy, ...saved.copy },
       images: { ...defaults.images, ...saved.images },
+      dishes: restoreLegacyDishPhotos(saved),
     });
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
@@ -172,7 +186,7 @@ export async function openContentStore(directory) {
         for (const src of files) {
           await access(join(uploads, src.slice(9))).catch(() => { throw new RequestError(400, "An uploaded image is missing."); });
         }
-        const json = JSON.stringify(next, null, 2);
+        const json = JSON.stringify({ ...next, dishPhotoDefaultsVersion }, null, 2);
         await atomicWrite(path, `${json}\n`);
         content = next;
         revision = hash(JSON.stringify(content));

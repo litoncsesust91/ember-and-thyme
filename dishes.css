@@ -11,6 +11,32 @@
 .catalog-hero h1 { margin: .12em 0; font-size: clamp(2.9rem, 7vw, 5.6rem); }
 .catalog-hero p:not(.eyebrow) { max-width: 56ch; color: var(--muted); }
 .catalog-layout { padding-block: clamp(28px, 5vw, 60px); }
+.catalog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: clamp(12px, 2vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+.catalog-filters label { flex: 1 1 135px; display: grid; min-width: 0; gap: 4px; font-size: .85rem; font-weight: 800; }
+.catalog-filters .catalog-search { flex: 2 1 200px; }
+.catalog-filters :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid #c8b7a9;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 500;
+}
+.catalog-filter-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.catalog-filter-actions .button { min-height: 44px; }
 #dish-results-title { margin-bottom: 20px; color: var(--muted); font-size: clamp(1.15rem, 3vw, 1.45rem); }
 .catalog-grid {
   display: grid;
@@ -36,6 +62,7 @@
 .catalog-card-body .catalog-price { color: var(--accent); font-weight: 800; }
 .catalog-photo { flex: 0 0 58px; overflow: hidden; border-radius: 8px; }
 .catalog-photo img { width: 58px; height: 58px; object-fit: cover; }
+.catalog-photo .catalog-placeholder { padding: 13px; background: #f3e9de; object-fit: contain; }
 .dish-pagination { margin-top: clamp(24px, 5vw, 42px); }
 .dish-pagination ul {
   display: flex;
@@ -62,3 +89,4 @@
 .dish-pagination a:hover { border-color: var(--accent); color: var(--accent); }
 .dish-pagination [aria-current="page"] { border-color: var(--accent); background: var(--accent); color: var(--white); }
 .dish-pagination [aria-disabled="true"], .dish-pagination .page-gap { color: var(--muted); }
+.catalog-credits { padding-block: 16px 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }

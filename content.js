@@ -59,29 +59,29 @@ const restaurantContent = {
   ],
   dishes: [
     // Felix Ramirez: https://unsplash.com/photos/Yw6fO5vewuw
-    ["burrata", "starters", "Burrata & Blistered Tomatoes", 16, "Sweet cherry tomatoes, basil oil, and grilled sourdough.", "Burrata with red cherry tomatoes and basil on a dark plate"],
-    ["olives", "starters", "Warm Olives", 9, "Castelvetrano olives, orange peel, rosemary"],
-    ["carrots", "starters", "Wood-Fired Carrots", 14, "Whipped tahini, hot honey, toasted pepitas"],
-    ["potatoes", "starters", "Crispy Potatoes", 12, "Smoked paprika, garlic aioli, fresh chives"],
+    ["burrata", "starters", "Burrata & Blistered Tomatoes", 16, "Sweet cherry tomatoes, basil oil, and grilled sourdough.", "Burrata with red cherry tomatoes and basil on a dark plate", true],
+    ["olives", "starters", "Warm Olives", 9, "Castelvetrano olives, orange peel, rosemary", "Green olives on a white plate"],
+    ["carrots", "starters", "Wood-Fired Carrots", 14, "Whipped tahini, hot honey, toasted pepitas", "Roasted carrots being drizzled with honey"],
+    ["potatoes", "starters", "Crispy Potatoes", 12, "Smoked paprika, garlic aioli, fresh chives", "Golden roasted potatoes with herbs"],
     // Tim Toomey: https://unsplash.com/photos/pe9dvM1rQkM
-    ["steak", "mains", "Wood-Fired Steak Frites", 36, "Hanger steak, crispy fries, and a generous spoonful of herb butter.", "Sliced grilled steak with golden fries and fresh herbs"],
-    ["pappardelle", "mains", "Wild Mushroom Pappardelle", 27, "Hand-cut pasta, roasted mushrooms, pecorino"],
-    ["chicken", "mains", "Ember-Roasted Half Chicken", 29, "Lemon, pan jus, seasonal greens"],
-    ["trout", "mains", "Seared Atlantic Trout", 31, "White beans, charred broccolini, lemon butter"],
+    ["steak", "mains", "Wood-Fired Steak Frites", 36, "Hanger steak, crispy fries, and a generous spoonful of herb butter.", "Sliced grilled steak with golden fries and fresh herbs", true],
+    ["pappardelle", "mains", "Wild Mushroom Pappardelle", 27, "Hand-cut pasta, roasted mushrooms, pecorino", "Wide pasta ribbons topped with porcini mushrooms"],
+    ["chicken", "mains", "Ember-Roasted Half Chicken", 29, "Lemon, pan jus, seasonal greens", "Roasted chicken served over greens"],
+    ["trout", "mains", "Seared Atlantic Trout", 31, "White beans, charred broccolini, lemon butter", "Cooked trout served with vegetables"],
     // Mink Mingle: https://unsplash.com/photos/LGNxQzYmeUk
-    ["cheesecake", "desserts", "Blueberry Cheesecake", 12, "Vanilla cheesecake, a buttery crumb, and warm blueberry compote.", "A slice of cheesecake topped with blueberries"],
-    ["mousse", "desserts", "Dark Chocolate Mousse", 12, "Crème fraîche, olive oil, flaky sea salt"],
-    ["cake", "desserts", "Olive Oil Cake", 11, "Candied citrus, mascarpone"],
-    ["sorbet", "desserts", "Seasonal Sorbet", 8, "Ask what we’re scooping tonight"],
-    ["old-fashioned", "drinks", "Smoked Maple Old Fashioned", 16, "Rye, maple, aromatic bitters"],
-    ["tonic", "drinks", "Thyme & Tonic", 15, "Gin, lemon, thyme, tonic"],
-    ["wine", "drinks", "House Red or White", 13, "A rotating pour by the glass"],
-    ["fizz", "drinks", "Ginger & Pear Fizz", 10, "Pear, ginger, lime, soda · zero-proof"],
-  ].map(([id, categoryId, name, price, description, alt]) => ({
+    ["cheesecake", "desserts", "Blueberry Cheesecake", 12, "Vanilla cheesecake, a buttery crumb, and warm blueberry compote.", "A slice of cheesecake topped with blueberries", true],
+    ["mousse", "desserts", "Dark Chocolate Mousse", 12, "Crème fraîche, olive oil, flaky sea salt", "Chocolate mousse served for dessert"],
+    ["cake", "desserts", "Olive Oil Cake", 11, "Candied citrus, mascarpone", "A slice of lemon olive oil cake"],
+    ["sorbet", "desserts", "Seasonal Sorbet", 8, "Ask what we’re scooping tonight", "Seasonal frozen scoops in a clear cup"],
+    ["old-fashioned", "drinks", "Smoked Maple Old Fashioned", 16, "Rye, maple, aromatic bitters", "An amber old fashioned with an orange twist"],
+    ["tonic", "drinks", "Thyme & Tonic", 15, "Gin, lemon, thyme, tonic", "A gin and tonic with citrus"],
+    ["wine", "drinks", "House Red or White", 13, "A rotating pour by the glass", "A glass of red wine"],
+    ["fizz", "drinks", "Ginger & Pear Fizz", 10, "Pear, ginger, lime, soda · zero-proof", "An iced drink garnished with pear slices"],
+  ].map(([id, categoryId, name, price, description, alt, featured = false]) => ({
     id, categoryId, name, price, description,
-    featured: Boolean(alt),
+    featured,
     publishDate: "",
-    image: alt ? { src: `assets/${id}.webp`, alt } : { src: "", alt: "" },
+    image: { src: `assets/${id}.webp`, alt },
   })),
 };
 
