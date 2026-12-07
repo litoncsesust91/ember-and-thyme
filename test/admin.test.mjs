@@ -265,6 +265,7 @@ test("public pages render published content in HTML and have distinct search met
   const { cookie, state } = await signIn(origin);
   assert.equal(state.content.copy.heroHeading, "Original restaurant headline");
   assert.equal(state.content.images.aboutTable.src, "assets/about-table.webp");
+  assert.equal(state.content.images.aboutHero.src, "assets/about-hero.webp");
   state.content.copy.aboutIntro = 'Dinner & stories <worth sharing>.';
   state.content.dishes[0].name = "Seasonal <Burrata>";
   state.content.dishes.push({ ...state.content.dishes[0], id: "future", name: "Future dish", publishDate: "2090-12-01" });
@@ -280,11 +281,15 @@ test("public pages render published content in HTML and have distinct search met
   }
   assert.match(home, /<link rel="canonical" href="https:\/\/restaurant\.example\/">/);
   assert.match(home, /href="\/about">Read our story/);
+  assert.match(home, /<img src="assets\/about-table\.webp" data-image="aboutTable"/);
+  assert.doesNotMatch(home, /assets\/about-hero\.webp/);
   assert.match(home, /<h4>Seasonal &lt;Burrata&gt;<\/h4>/);
   assert.doesNotMatch(home, /Future dish/);
   assert.match(about, /<title>About Ember &amp; Thyme \| Williamsburg, Brooklyn<\/title>/);
   assert.match(about, /<link rel="canonical" href="https:\/\/restaurant\.example\/about">/);
-  assert.match(about, /<meta property="og:image" content="https:\/\/restaurant\.example\/assets\/about-table\.webp">/);
+  assert.match(about, /<meta property="og:image" content="https:\/\/restaurant\.example\/assets\/about-hero\.webp">/);
+  assert.match(about, /<img src="assets\/about-hero\.webp" data-image="aboutHero"/);
+  assert.doesNotMatch(about, /assets\/about-table\.webp/);
   assert.match(about, /href="\/#menu"/);
   const redirect = await fetch(`${origin}/about.html`, { redirect: "manual" });
   assert.equal(redirect.status, 308);

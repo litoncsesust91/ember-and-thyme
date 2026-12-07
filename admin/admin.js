@@ -20,7 +20,9 @@ const copyGroups = [
     ["menuLabel", "Menu name"], ["menuHeading", "Menu heading"], ["menuDescription", "Menu intro", true],
     ["menuNote", "Menu dietary note", true], ["featuredHeading", "New dishes heading"], ["featuredDescription", "New dishes intro", true],
   ] },
-  { name: "About the restaurant", images: [["aboutTable", "Dining table photo"], ["aboutKitchen", "Kitchen photo"]], fields: [
+  { name: "About the restaurant", images: [
+    ["aboutTable", "Homepage About photo"], ["aboutHero", "About page banner photo"], ["aboutKitchen", "Kitchen photo"],
+  ], fields: [
     ["aboutPreviewHeading", "Homepage About heading"], ["aboutHeading", "About page headline, first line"],
     ["aboutAccent", "About page headline, second line"], ["aboutIntro", "About introduction", true],
     ["aboutKitchenHeading", "Kitchen story heading"], ["aboutKitchenFirst", "Kitchen story, first paragraph", true],

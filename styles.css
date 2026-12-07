@@ -442,19 +442,27 @@ h2 {
 }
 .about-hero {
   display: grid;
-  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   min-height: clamp(405px, 39vw, 550px);
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
   background: #f3e9de;
 }
-.about-hero-content { align-self: center; padding: clamp(24px, 5vw, 72px); animation: arrive .65s ease-out both; }
+.about-hero-layout {
+  display: grid;
+  grid-area: 1 / 1 / 2 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+}
+.about-hero-content {
+  padding-block: clamp(24px, 5vw, 72px);
+  padding-inline-end: clamp(20px, 5vw, 72px);
+  animation: arrive .65s ease-out both;
+}
 .about-hero h1 em { color: var(--accent); }
 .about-hero .eyebrow { margin-bottom: 18px; }
 .about-hero .button { margin-top: 23px; }
-.about-hero-photo { aspect-ratio: auto; border-radius: 0; }
-.about-hero-photo img { object-position: 55% center; }
+.about-hero-photo { grid-area: 1 / 2 / 2 / -1; aspect-ratio: auto; border-radius: 0; }
+.about-hero-photo img { object-position: center 55%; }
 .about-kitchen-photo { aspect-ratio: 1.42; }
 .about-visit {
   display: flex;
@@ -630,8 +638,9 @@ h2 {
   .dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .story-preview, .about-kitchen, .about-hero { grid-template-columns: 1fr; }
   .about-hero { min-height: 0; }
-  .about-hero-content { padding-block: 32px; }
-  .about-hero-photo { aspect-ratio: 1.55; }
+  .about-hero-layout { grid-area: auto; grid-template-columns: minmax(0, 1fr); }
+  .about-hero-content { padding: 32px 0; }
+  .about-hero-photo { grid-area: auto; aspect-ratio: 1.55; }
   .about-visit { align-items: start; flex-direction: column; }
   .reservation-card { grid-template-columns: 1fr; }
   .reservation-photo { min-height: 245px; }

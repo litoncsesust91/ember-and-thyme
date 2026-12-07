@@ -24,7 +24,7 @@ function setAttributes(tag, attributes) {
 function pageMetadata(path, content, siteUrl) {
   if (!siteUrl) return "";
   const pageUrl = escapeHtml(new URL(path, siteUrl));
-  const image = path === "/" ? content.images.hero : content.images.aboutTable;
+  const image = path === "/" ? content.images.hero : content.images.aboutHero;
   const meta = [
     `<link rel="canonical" href="${pageUrl}">`,
     `<meta property="og:url" content="${pageUrl}">`,
