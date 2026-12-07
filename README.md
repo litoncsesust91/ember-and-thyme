@@ -41,6 +41,16 @@ For a hosted site, set a strong `ADMIN_PASSWORD` before setup, use HTTPS, and se
 
 Public pages render their published content in HTML, including the homepage menu. Set `SITE_URL` to the public origin (for example, `https://www.example.com`) to add canonical URLs, social preview images, and `/sitemap.xml`. The admin dashboard is marked `noindex`.
 
+## Generate an invoice
+
+Open this repository in OpenCode and ask: `@generate-invoice Create an invoice for a private dinner.` The skill collects the billing details and creates a printable USD invoice. Open the result in a browser to print it or save it as a PDF.
+
+To try the renderer directly with sample data:
+
+```powershell
+node .opencode/skills/generate-invoice/render.mjs .opencode/skills/generate-invoice/example.json data/invoices/SAMPLE-001.html
+```
+
 ## Test
 
 ```powershell
