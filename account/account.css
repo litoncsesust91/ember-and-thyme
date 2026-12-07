@@ -3,6 +3,7 @@
 .customer-topbar, .customer-dashboard-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 .customer-topbar { min-height: 72px; }
 .customer-main { max-width: 900px; padding-block: clamp(32px, 7vw, 80px); }
+.customer-footer { max-width: 900px; padding-block: 1rem 2rem; border-top: 1px solid var(--line); }
 .customer-main h1 { color: var(--ink); font-size: clamp(2.75rem, 8vw, 5.25rem); margin: .2em 0; }
 .customer-main h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
 .customer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }

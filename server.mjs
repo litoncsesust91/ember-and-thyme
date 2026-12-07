@@ -10,7 +10,7 @@ import { customerRoutes } from "./customer/routes.mjs";
 import { staffReservations } from "./customer/staff-routes.mjs";
 import { openCustomerStore } from "./customer/store.mjs";
 import { contentType, json, readBody, readJson, send } from "./http.mjs";
-import { configuredSiteUrl, publicPages, renderPublicPage, sitemap } from "./public-page.mjs";
+import { configuredSiteUrl, publicPageRedirects, publicPages, renderPublicPage, sitemap } from "./public-page.mjs";
 import { RequestError } from "./storage.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -43,6 +43,7 @@ const accountRequestLimit = 8192;
 
 const staticFiles = new Map([
   ["/styles.css", "styles.css"], ["/site.js", "site.js"], ["/script.js", "script.js"],
+  ["/privacy.css", "privacy.css"], ["/visit-map.js", "visit-map.js"],
   ["/restaurant.js", "restaurant.js"], ["/restaurant-markup.js", "restaurant-markup.js"],
   ["/reservation.js", "reservation.js"], ["/reservations/seating.mjs", "reservations/seating.mjs"],
   ["/account/account.css", "account/account.css"], ["/account/account.js", "account/account.js"], ["/customer/api.js", "customer/api.js"],
@@ -184,10 +185,8 @@ async function route(req, res) {
   if (path.startsWith("/api/admin/")) return adminRequest(req, res, path);
   if (req.method !== "GET" && req.method !== "HEAD") throw new RequestError(405, "Method not allowed.");
   const head = req.method === "HEAD";
-  if (path === "/index.html" || path === "/about.html" || path === "/about/") {
-    const canonicalPath = path === "/index.html" ? "/" : "/about";
-    return send(res, 308, undefined, { Location: `${canonicalPath}${search}` });
-  }
+  const redirect = publicPageRedirects.get(path);
+  if (redirect) return send(res, 308, undefined, { Location: `${redirect}${search}` });
   if (publicPages.has(path)) {
     const template = await readFile(join(root, publicPages.get(path)), "utf8");
     const html = renderPublicPage(template, path, store.publicContent(), siteUrl);

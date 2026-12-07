@@ -61,6 +61,10 @@ For production, set `SITE_URL` to the exact public HTTPS origin, set `SECURE_COO
 
 Public pages render their published content in HTML, including the homepage menu. Set `SITE_URL` to the public origin (for example, `https://www.example.com`) to add canonical URLs, social preview images, and `/sitemap.xml`. The admin dashboard is marked `noindex`.
 
+## Privacy notice
+
+`/privacy` describes the website’s data handling and EU GDPR rights. It uses the published restaurant contact details. Before going live, replace the example address and email in the editor with the operator’s real contact details. In `privacy.html`, confirm the legal controller name, add any required EU representative or data protection officer contact, and verify that the provider, international transfer, and retention disclosures match the deployment and the operator’s procedures for handling privacy requests.
+
 ## Generate an invoice
 
 Open this repository in OpenCode and ask: `@generate-invoice Create an invoice for a private dinner.` The skill collects the billing details and creates a printable USD invoice. Open the result in a browser to print it or save it as a PDF.

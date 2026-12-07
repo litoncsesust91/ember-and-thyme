@@ -17,6 +17,8 @@ document.querySelectorAll("[data-image]").forEach((element) => {
   element.alt = alt;
 });
 
+document.querySelectorAll('a[data-contact="email"]').forEach((link) => { link.href = contact.emailHref; });
+
 const menu = document.querySelector(".menu-tabs");
 if (menu) {
   const { categories, dishes } = restaurantContent;
@@ -25,9 +27,8 @@ if (menu) {
   document.querySelector(".menu-panels").innerHTML = panels;
   document.querySelector(".dish-grid").innerHTML = restaurantMarkup.featuredDishes(dishes);
   document.querySelectorAll("[data-phone-link]").forEach((link) => { link.href = contact.phoneHref; });
-  document.querySelector('[data-contact="email"]').href = contact.emailHref;
   document.querySelector("[data-directions]").href = contact.directionsHref;
-  const map = document.querySelector(".visit-map");
-  map.title = contact.mapTitle;
-  map.src = contact.mapHref;
+  const map = document.querySelector(".visit-map-panel");
+  map.dataset.mapTitle = contact.mapTitle;
+  map.dataset.mapSrc = contact.mapHref;
 }

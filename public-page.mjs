@@ -2,7 +2,11 @@ import defaults from "./content.js";
 import markup from "./restaurant-markup.js";
 
 const { escapeHtml, contactDetails, featuredDishes, dinnerMenu } = markup;
-export const publicPages = new Map([["/", "index.html"], ["/about", "about.html"]]);
+export const publicPages = new Map([["/", "index.html"], ["/about", "about.html"], ["/privacy", "privacy.html"]]);
+export const publicPageRedirects = new Map([
+  ["/index.html", "/"], ["/about.html", "/about"], ["/about/", "/about"],
+  ["/privacy.html", "/privacy"], ["/privacy/", "/privacy"],
+]);
 
 export function configuredSiteUrl(value) {
   if (!value) return null;
@@ -24,7 +28,7 @@ function setAttributes(tag, attributes) {
 function pageMetadata(path, content, siteUrl) {
   if (!siteUrl) return "";
   const pageUrl = escapeHtml(new URL(path, siteUrl));
-  const image = path === "/" ? content.images.hero : content.images.aboutHero;
+  const image = path === "/about" ? content.images.aboutHero : content.images.hero;
   const meta = [
     `<link rel="canonical" href="${pageUrl}">`,
     `<meta property="og:url" content="${pageUrl}">`,
@@ -38,7 +42,7 @@ export function renderPublicPage(template, path, content, siteUrl) {
   const contact = contactDetails(content.contact);
   let html = template
     .replace(/^[ \t]*<([a-z]+)\b[^>]*\bdata-offline[^>]*>.*?<\/\1>\r?\n/gm, "")
-    .replace(/href="about\.html"/g, 'href="/about"')
+    .replace(/href="(about|privacy)\.html(?=[#"])/g, 'href="/$1')
     .replace(/href="index\.html(?=[#"])/g, 'href="/')
     .replace(/<!-- page metadata -->/, () => pageMetadata(path, content, siteUrl))
     .replace(/(<([a-z][a-z0-9]*)\b[^<>]*\bdata-(copy|contact)="([a-zA-Z]+)"[^<>]*>)[^<]*(<\/\2>)(<span class="accent">\.<\/span>)?/g,
@@ -47,7 +51,8 @@ export function renderPublicPage(template, path, content, siteUrl) {
         const punctuation = /[.!?]$/.test(value) ? "" : suffix;
         return `${opening}${escapeHtml(value)}${closing}${punctuation}`;
       })
-    .replace(/<img\b[^<>]*\bdata-image="([a-zA-Z]+)"[^<>]*>/g, (tag, key) => setAttributes(tag, content.images[key]));
+    .replace(/<img\b[^<>]*\bdata-image="([a-zA-Z]+)"[^<>]*>/g, (tag, key) => setAttributes(tag, content.images[key]))
+    .replace(/<a\b[^>]*\bdata-contact="email"[^>]*>/g, (tag) => setAttributes(tag, { href: contact.emailHref }));
 
   if (path === "/") {
     const { tabs, panels } = dinnerMenu(content.categories, content.dishes);
@@ -56,9 +61,9 @@ export function renderPublicPage(template, path, content, siteUrl) {
       .replace(/<!-- menu tabs -->/, () => tabs)
       .replace(/<!-- menu panels -->/, () => panels)
       .replace(/<a\b[^>]*\bdata-phone-link[^>]*>/g, (tag) => setAttributes(tag, { href: contact.phoneHref }))
-      .replace(/<a\b[^>]*\bdata-contact="email"[^>]*>/g, (tag) => setAttributes(tag, { href: contact.emailHref }))
       .replace(/<a\b[^>]*\bdata-directions[^>]*>/g, (tag) => setAttributes(tag, { href: contact.directionsHref }))
-      .replace(/<iframe\b[^>]*class="visit-map"[^>]*>/g, (tag) => setAttributes(tag, { src: contact.mapHref, title: contact.mapTitle }));
+      .replace(/<div\b[^>]*class="visit-map-panel"[^>]*>/g,
+        (tag) => setAttributes(tag, { "data-map-src": contact.mapHref, "data-map-title": contact.mapTitle }));
     if (content.images.hero.src !== defaults.images.hero.src) {
       html = html.replace(/<source\b[^>]*srcset="assets\/table-small\.webp"[^>]*>\s*/, "");
     }

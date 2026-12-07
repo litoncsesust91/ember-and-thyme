@@ -559,14 +559,30 @@ h2 {
 .visit-card address a { width: fit-content; font-weight: 700; }
 .visit-card address a:hover { color: var(--accent); }
 .visit-card .text-link { margin-top: 11px; }
-.visit-map {
+.visit-map-panel {
   grid-column: 1 / -1;
-  display: block;
-  width: 100%;
-  height: clamp(260px, 35vw, 390px);
   border: 1px solid var(--line);
   border-radius: 15px;
   background: var(--white);
+}
+.visit-map-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: clamp(16px, 3vw, 28px);
+  color: var(--muted);
+  font-size: 14px;
+}
+.visit-map-controls p { max-width: 62ch; }
+.visit-map {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 35vw, 390px);
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 15px 15px;
 }
 
 .site-footer {
