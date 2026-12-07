@@ -1,35 +1,3 @@
-const header = document.querySelector(".site-header");
-const nav = document.querySelector("#site-nav");
-const navToggle = document.querySelector(".nav-toggle");
-const mobileNav = matchMedia("(max-width: 740px)");
-
-function setNavOpen(open) {
-  nav.classList.toggle("is-open", open);
-  navToggle.setAttribute("aria-expanded", String(open));
-  navToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-}
-
-function updateNavLayout() {
-  setNavOpen(false);
-  navToggle.hidden = !mobileNav.matches;
-}
-
-header.classList.add("nav-ready");
-updateNavLayout();
-mobileNav.addEventListener("change", updateNavLayout);
-navToggle.addEventListener("click", () => setNavOpen(!nav.classList.contains("is-open")));
-document.addEventListener("click", (event) => {
-  if (event.target.closest(".site-nav a") || !event.target.closest(".site-nav, .nav-toggle")) {
-    setNavOpen(false);
-  }
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && nav.classList.contains("is-open")) {
-    setNavOpen(false);
-    navToggle.focus();
-  }
-});
-
 const tabList = document.querySelector(".menu-tabs");
 const tabs = Array.from(tabList.querySelectorAll("[role='tab']"));
 const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
@@ -46,10 +14,10 @@ function activateMenuTab(activeIndex) {
 tabs.forEach((tab, index) => {
   panels[index].setAttribute("role", "tabpanel");
   panels[index].setAttribute("aria-labelledby", tab.id);
+  panels[index].querySelector(".menu-category").classList.add("sr-only");
   panels[index].tabIndex = 0;
   tab.addEventListener("click", () => activateMenuTab(index));
 });
-
 tabList.addEventListener("keydown", (event) => {
   const currentIndex = tabs.indexOf(event.target);
   const nextIndexes = {
@@ -171,5 +139,3 @@ form.addEventListener("submit", (event) => {
   const day = dateLabel.format(new Date(`${dateInput.value}T00:00:00Z`));
   result.textContent = `Preview: table for ${guests.value} · ${day} at ${formatTime(selectedTime)} ET.`;
 });
-
-document.querySelector("#year").textContent = new Date().getFullYear();

@@ -12,7 +12,7 @@ const dishFields = document.querySelector("#dish-fields");
 const dateInBrooklyn = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", dateStyle: "short" });
 
 const copyGroups = [
-  { name: "Homepage", image: ["hero", "Homepage photo"], fields: [
+  { name: "Homepage", images: [["hero", "Homepage photo"]], fields: [
     ["heroLabel", "Small label"], ["heroHeading", "Headline, first line"], ["heroAccent", "Headline, second line"],
     ["heroDescription", "Intro text", true], ["heroLocation", "Location label"],
   ] },
@@ -20,7 +20,13 @@ const copyGroups = [
     ["menuLabel", "Menu name"], ["menuHeading", "Menu heading"], ["menuDescription", "Menu intro", true],
     ["menuNote", "Menu dietary note", true], ["featuredHeading", "New dishes heading"], ["featuredDescription", "New dishes intro", true],
   ] },
-  { name: "Reservations", image: ["diningRoom", "Dining room photo"], fields: [
+  { name: "About the restaurant", images: [["aboutTable", "Dining table photo"], ["aboutKitchen", "Kitchen photo"]], fields: [
+    ["aboutPreviewHeading", "Homepage About heading"], ["aboutHeading", "About page headline, first line"],
+    ["aboutAccent", "About page headline, second line"], ["aboutIntro", "About introduction", true],
+    ["aboutKitchenHeading", "Kitchen story heading"], ["aboutKitchenFirst", "Kitchen story, first paragraph", true],
+    ["aboutKitchenSecond", "Kitchen story, second paragraph", true],
+  ] },
+  { name: "Reservations", images: [["diningRoom", "Dining room photo"]], fields: [
     ["reservationHeading", "Reservations heading"], ["reservationDescription", "Reservations intro", true],
     ["diningCaption", "Dining room photo caption"],
   ] },
@@ -201,8 +207,7 @@ function renderCopy() {
     for (const [key, label, multiline] of group.fields) {
       body.append(field(label, draft.copy, key, { multiline }));
     }
-    if (group.image) {
-      const [key, label] = group.image;
+    for (const [key, label] of group.images ?? []) {
       body.append(photoField(label, draft.images[key]));
     }
     if (group.contact) {

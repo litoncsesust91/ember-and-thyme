@@ -6,12 +6,14 @@ import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 import { accountProfile, openAccountStore } from "./accounts.mjs";
 import { openContentStore } from "./content-store.mjs";
+import { configuredSiteUrl, publicPages, renderPublicPage, sitemap } from "./public-page.mjs";
 import { RequestError } from "./storage.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const host = process.env.HOST || "127.0.0.1";
 const port = Number(process.env.PORT ?? 3000);
 const secureCookies = process.env.SECURE_COOKIES === "1";
+const siteUrl = configuredSiteUrl(process.env.SITE_URL);
 const local = ["127.0.0.1", "localhost", "::1"].includes(host);
 if (!local && !secureCookies) {
   throw new Error("Set SECURE_COOKIES=1 before listening beyond localhost. Serve the site through HTTPS.");
@@ -31,8 +33,8 @@ const jsonLimit = 2 * 1024 * 1024;
 const accountRequestLimit = 8192;
 
 const staticFiles = new Map([
-  ["/", "index.html"], ["/index.html", "index.html"],
-  ["/styles.css", "styles.css"], ["/restaurant.js", "restaurant.js"], ["/script.js", "script.js"],
+  ["/styles.css", "styles.css"], ["/site.js", "site.js"], ["/script.js", "script.js"],
+  ["/restaurant.js", "restaurant.js"], ["/restaurant-markup.js", "restaurant-markup.js"],
   ["/admin", "admin/index.html"], ["/admin/", "admin/index.html"],
   ["/admin/admin.css", "admin/admin.css"], ["/admin/admin.js", "admin/admin.js"], ["/admin/team.js", "admin/team.js"],
 ]);
@@ -200,10 +202,31 @@ async function adminRequest(req, res, path) {
 }
 
 async function route(req, res) {
-  const path = new URL(req.url, "http://localhost").pathname;
+  const { pathname: path, search } = new URL(req.url, "http://localhost");
   if (path.startsWith("/api/admin/")) return adminRequest(req, res, path);
   if (req.method !== "GET" && req.method !== "HEAD") throw new RequestError(405, "Method not allowed.");
   const head = req.method === "HEAD";
+  if (path === "/index.html" || path === "/about.html" || path === "/about/") {
+    const canonicalPath = path === "/index.html" ? "/" : "/about";
+    return send(res, 308, undefined, { Location: `${canonicalPath}${search}` });
+  }
+  if (publicPages.has(path)) {
+    const template = await readFile(join(root, publicPages.get(path)), "utf8");
+    const html = renderPublicPage(template, path, store.publicContent(), siteUrl);
+    return send(res, 200, head ? undefined : html, {
+      "Content-Type": types[".html"],
+      "Content-Length": Buffer.byteLength(html),
+      "Cache-Control": "no-cache",
+    });
+  }
+  if (path === "/robots.txt") {
+    const lines = ["User-agent: *", "Disallow: /api/admin/"];
+    if (siteUrl) lines.push(`Sitemap: ${new URL("/sitemap.xml", siteUrl)}`);
+    return send(res, 200, head ? undefined : `${lines.join("\n")}\n`, { "Content-Type": types[".txt"] });
+  }
+  if (path === "/sitemap.xml" && siteUrl) {
+    return send(res, 200, head ? undefined : sitemap(siteUrl), { "Content-Type": "application/xml; charset=utf-8" });
+  }
   if (path === "/content.js") {
     return send(res, 200, head ? undefined : `const restaurantContent = ${JSON.stringify(store.publicContent())};\n`, {
       "Content-Type": types[".js"],

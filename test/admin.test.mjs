@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { existsSync } from "node:fs";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -23,17 +23,17 @@ async function testDirectory(t) {
   });
   return {
     directory,
-    async start() {
+    async start(siteUrl = "") {
       await running?.stop();
-      running = await startServer(directory);
+      running = await startServer(directory, siteUrl);
       return running.origin;
     },
   };
 }
 
-async function startServer(directory) {
+async function startServer(directory, siteUrl) {
   const child = spawn(process.execPath, [serverFile], {
-    env: { ...process.env, DATA_DIR: directory, HOST: "127.0.0.1", PORT: "0", ADMIN_PASSWORD: password, SECURE_COOKIES: "0" },
+    env: { ...process.env, DATA_DIR: directory, HOST: "127.0.0.1", PORT: "0", ADMIN_PASSWORD: password, SECURE_COOKIES: "0", SITE_URL: siteUrl },
     stdio: ["ignore", "pipe", "pipe"],
   });
   const closed = once(child, "close");
@@ -248,4 +248,51 @@ test("scheduled dishes go live at midnight in New York", async (t) => {
   const isOnMenu = (date) => store.publicContent(new Date(date)).dishes.some((dish) => dish.id === "burrata");
   assert.equal(isOnMenu("2026-12-08T04:59:59Z"), false);
   assert.equal(isOnMenu("2026-12-08T05:00:00Z"), true);
+});
+
+test("public pages render published content in HTML and have distinct search metadata", async (t) => {
+  const files = await testDirectory(t);
+  const store = await openContentStore(files.directory);
+  const legacy = structuredClone(store.snapshot().content);
+  for (const group of [legacy.copy, legacy.images]) {
+    for (const key of Object.keys(group).filter((key) => key.startsWith("about"))) delete group[key];
+  }
+  legacy.copy.heroHeading = "Original restaurant headline";
+  await writeFile(join(files.directory, "content.json"), JSON.stringify(legacy));
+
+  const site = "https://restaurant.example";
+  const origin = await files.start(site);
+  const { cookie, state } = await signIn(origin);
+  assert.equal(state.content.copy.heroHeading, "Original restaurant headline");
+  assert.equal(state.content.images.aboutTable.src, "assets/about-table.webp");
+  state.content.copy.aboutIntro = 'Dinner & stories <worth sharing>.';
+  state.content.dishes[0].name = "Seasonal <Burrata>";
+  state.content.dishes.push({ ...state.content.dishes[0], id: "future", name: "Future dish", publishDate: "2090-12-01" });
+  assert.equal((await fetch(`${origin}/api/admin/content`, submit("PUT", state, cookie, origin))).status, 200);
+
+  const home = await (await fetch(`${origin}/`)).text();
+  const about = await (await fetch(`${origin}/about`)).text();
+  for (const html of [home, about]) {
+    assert.match(html, /<meta name="description" content="[^"]+"/);
+    assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1">/);
+    assert.match(html, /Dinner &amp; stories &lt;worth sharing&gt;\./);
+    assert.doesNotMatch(html, /data-offline|<worth sharing>/);
+  }
+  assert.match(home, /<link rel="canonical" href="https:\/\/restaurant\.example\/">/);
+  assert.match(home, /href="\/about">Read our story/);
+  assert.match(home, /<h4>Seasonal &lt;Burrata&gt;<\/h4>/);
+  assert.doesNotMatch(home, /Future dish/);
+  assert.match(about, /<title>About Ember &amp; Thyme \| Williamsburg, Brooklyn<\/title>/);
+  assert.match(about, /<link rel="canonical" href="https:\/\/restaurant\.example\/about">/);
+  assert.match(about, /<meta property="og:image" content="https:\/\/restaurant\.example\/assets\/about-table\.webp">/);
+  assert.match(about, /href="\/#menu"/);
+  const redirect = await fetch(`${origin}/about.html`, { redirect: "manual" });
+  assert.equal(redirect.status, 308);
+  assert.equal(redirect.headers.get("location"), "/about");
+  const robots = await (await fetch(`${origin}/robots.txt`)).text();
+  assert.match(robots, /Sitemap: https:\/\/restaurant\.example\/sitemap\.xml/);
+  const sitemap = await (await fetch(`${origin}/sitemap.xml`)).text();
+  assert.match(sitemap, /<loc>https:\/\/restaurant\.example\/<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/restaurant\.example\/about<\/loc>/);
+  assert.doesNotMatch(sitemap, /\/admin|about\.html/);
 });

@@ -12,6 +12,13 @@ const restaurantContent = {
     menuHeading: "At the table",
     menuDescription: "Start with something to share and see where the night takes you.",
     menuNote: "Have an allergy or dietary restriction? Just let us know.",
+    aboutPreviewHeading: "Gather around the fire",
+    aboutHeading: "A place at",
+    aboutAccent: "our table.",
+    aboutIntro: "Ember & Thyme is a neighborhood kitchen in Williamsburg, Brooklyn. We cook with the seasons, serve dishes worth sharing, and always leave room for one more.",
+    aboutKitchenHeading: "The kitchen starts with a fire",
+    aboutKitchenFirst: "The wood fire is the first thing we light. It gives vegetables smoky edges, puts a good crust on a steak, and makes a slice of grilled sourdough the right way to start dinner.",
+    aboutKitchenSecond: "The menu changes as ingredients come into season. Some dishes stay for a few weeks; others make themselves at home. Either way, order a few for the table and see what everyone reaches for first.",
     reservationHeading: "Come on in",
     reservationDescription: "Pull up a chair for a quick bite or settle in for the whole evening.",
     diningCaption: "The dining room",
@@ -31,6 +38,10 @@ const restaurantContent = {
     hero: { src: "assets/table-wide.webp", alt: "" },
     // Alena Torgonskaya: https://unsplash.com/photos/wO5DwEoyKjI
     diningRoom: { src: "assets/dining-room.webp", alt: "A candlelit dining room with a table set for dinner" },
+    // Filip Rankovic Grobgaard: https://unsplash.com/photos/2febX043dTg
+    aboutTable: { src: "assets/about-table.webp", alt: "Friends raising glasses over a candlelit dinner table" },
+    // engin akyurt: https://unsplash.com/photos/BQSFv7b47CU
+    aboutKitchen: { src: "assets/about-kitchen.webp", alt: "A cook carrying grilled steak on a wooden serving board" },
   },
   categories: [
     { id: "starters", name: "Small Plates" },

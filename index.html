@@ -3,13 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ember & Thyme is a Brooklyn neighborhood kitchen serving seasonal plates, wood-fired favorites, and something good to drink.">
+  <meta name="description" content="Ember &amp; Thyme is a Brooklyn neighborhood kitchen serving seasonal plates, wood-fired favorites, and something good to drink.">
   <meta name="theme-color" content="#faf7f1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ember &amp; Thyme">
+  <meta property="og:title" content="Ember &amp; Thyme | Neighborhood Kitchen in Williamsburg">
+  <meta property="og:description" content="Come to Ember &amp; Thyme in Williamsburg for seasonal plates, wood-fired favorites, and a table worth lingering at.">
+  <!-- page metadata -->
   <title>Ember &amp; Thyme — Neighborhood Kitchen, Brooklyn</title>
   <link rel="icon" href="assets/ember.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <script src="content.js" defer></script>
-  <script src="restaurant.js" defer></script>
+  <script src="content.js" defer data-offline></script>
+  <script src="restaurant-markup.js" defer data-offline></script>
+  <script src="restaurant.js" defer data-offline></script>
+  <script src="site.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body id="top">
@@ -60,6 +67,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="#menu">Menu</a>
         <a href="#new-dishes">New Dishes</a>
+        <a href="about.html">About</a>
         <a href="#visit">Hours &amp; Contact</a>
       </nav>
       <div class="header-actions">
@@ -118,22 +126,7 @@
         <a href="#menu" class="text-link">View full menu <svg class="icon"><use href="#arrow-up-right"/></svg></a>
       </div>
 
-      <div class="dish-grid"></div>
-      <p class="menu-note" id="featured-empty" hidden>New dishes are coming soon.</p>
-      <template id="featured-dish">
-        <article class="dish-card">
-          <div class="dish-photo">
-            <img alt="" loading="lazy" hidden>
-            <svg class="icon dish-placeholder" aria-hidden="true"><use href="#flame"/></svg>
-            <span class="dish-badge">New</span>
-          </div>
-          <div class="dish-details">
-            <div class="dish-title"><h3></h3><span></span></div>
-            <p></p>
-            <time class="dish-date" hidden></time>
-          </div>
-        </article>
-      </template>
+      <div class="dish-grid"><!-- featured dishes --></div>
     </section>
 
     <section class="menu-section" id="menu" aria-labelledby="menu-title">
@@ -145,11 +138,23 @@
             <p data-copy="menuDescription">Start with something to share and see where the night takes you.</p>
           </div>
         </div>
-        <div class="menu-tabs" role="tablist" aria-label="Menu categories" hidden></div>
-        <div class="menu-panels"></div>
-        <template id="menu-dish"><li><img alt="" loading="lazy" hidden><h3></h3><span class="menu-price"></span><p></p></li></template>
-        <noscript><p class="menu-note">Enable JavaScript to view the latest menu.</p></noscript>
+        <div class="menu-tabs" role="tablist" aria-label="Menu categories" hidden><!-- menu tabs --></div>
+        <div class="menu-panels"><!-- menu panels --></div>
+        <noscript data-offline><p class="menu-note">Enable JavaScript to view the latest menu.</p></noscript>
         <p class="menu-note" data-copy="menuNote">Have an allergy or dietary restriction? Just let us know.</p>
+      </div>
+  </section>
+
+    <section class="wrap section story-preview" id="about" aria-labelledby="story-preview-title">
+      <figure class="story-media">
+        <img src="assets/about-table.webp" data-image="aboutTable" alt="Friends raising glasses over a candlelit dinner table" width="1240" height="859" loading="lazy">
+        <figcaption>Williamsburg · Brooklyn</figcaption>
+      </figure>
+      <div class="story-preview-content">
+        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#flame"/></svg> About Ember &amp; Thyme</p>
+        <h2 id="story-preview-title"><span data-copy="aboutPreviewHeading">Gather around the fire</span><span class="accent">.</span></h2>
+        <p class="story-lead" data-copy="aboutIntro">Ember &amp; Thyme is a neighborhood kitchen in Williamsburg, Brooklyn. We cook with the seasons, serve dishes worth sharing, and always leave room for one more.</p>
+        <a class="text-link" href="about.html">Read our story <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
       </div>
     </section>
 
@@ -252,6 +257,7 @@
           <h2>Explore</h2>
           <a href="#menu">Dinner Menu</a>
           <a href="#new-dishes">New Dishes</a>
+          <a href="about.html">About Ember &amp; Thyme</a>
           <a href="#visit">Hours &amp; Contact</a>
         </nav>
         <div class="footer-booking">

@@ -5,8 +5,7 @@ import defaults from "./content.js";
 import { atomicWrite, RequestError } from "./storage.mjs";
 
 const builtInImages = new Set([
-  defaults.images.hero.src,
-  defaults.images.diningRoom.src,
+  ...Object.values(defaults.images).map(({ src }) => src),
   ...defaults.dishes.map((dish) => dish.image.src).filter(Boolean),
 ]);
 const imageTypes = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
@@ -48,10 +47,9 @@ function normalize(content) {
   };
   validate(/^\+?[\d(). -]+$/.test(contact.phone) && contact.phone.replace(/\D/g, "").length >= 7, "Enter a valid phone number.");
   validate(/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(contact.email), "Enter a valid email address.");
-  const images = {
-    hero: image(content.images?.hero, "Hero"),
-    diningRoom: image(content.images?.diningRoom, "Dining room"),
-  };
+  const images = Object.fromEntries(Object.keys(defaults.images).map((key) => [
+    key, image(content.images?.[key], key.replace(/[A-Z]/g, (character) => ` ${character.toLowerCase()}`)),
+  ]));
 
   validate(Array.isArray(content.categories) && content.categories.length >= 1 && content.categories.length <= 24, "Keep between 1 and 24 menu categories.");
   const categories = content.categories.map((category) => ({
@@ -112,7 +110,12 @@ export async function openContentStore(directory) {
 
   let content = normalize(defaults);
   try {
-    content = normalize(JSON.parse(await readFile(path, "utf8")));
+    const saved = JSON.parse(await readFile(path, "utf8"));
+    content = normalize({
+      ...saved,
+      copy: { ...defaults.copy, ...saved.copy },
+      images: { ...defaults.images, ...saved.images },
+    });
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
   }
