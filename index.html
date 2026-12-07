@@ -18,6 +18,7 @@
   <script src="restaurant.js" defer data-offline></script>
   <script src="site.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="reservation.js" type="module"></script>
 </head>
 <body id="top">
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -69,6 +70,7 @@
         <a href="#new-dishes">New Dishes</a>
         <a href="about.html">About</a>
         <a href="#visit">Hours &amp; Contact</a>
+        <a href="/account/">My Account</a>
       </nav>
       <div class="header-actions">
         <a class="button button-primary header-book" href="#reservation">Reserve a Table <svg class="icon"><use href="#arrow-up-right"/></svg></a>
@@ -169,7 +171,7 @@
           <h2 id="reservation-title"><span data-copy="reservationHeading">Come on in</span><span class="accent">.</span></h2>
           <p data-copy="reservationDescription">Pull up a chair for a quick bite or settle in for the whole evening.</p>
 
-          <form class="reservation-form" aria-describedby="reservation-note">
+          <form class="reservation-form" method="post" action="/api/customer/reservations" aria-describedby="reservation-note">
             <fieldset id="reservation-fields" disabled>
               <legend class="sr-only">Choose your table</legend>
               <div class="form-fields">
@@ -193,11 +195,21 @@
                 </label>
               </div>
               <p id="slot-note" class="slot-note" aria-live="polite"></p>
-              <button class="button button-primary reserve-submit" type="submit">Preview Reservation <svg class="icon"><use href="#arrow"/></svg></button>
+              <fieldset id="guest-contact" class="guest-contact" hidden disabled>
+                <legend>Contact details</legend>
+                <p class="reservation-note">Already have an account? <a href="/account/">Sign in</a> to see this request in your dashboard.</p>
+                <div class="form-fields contact-fields">
+                  <label class="contact-name">Full name <input name="name" autocomplete="name" maxlength="100" required></label>
+                  <label>Email <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+                  <label>Phone <input name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
+                </div>
+              </fieldset>
+              <p class="reservation-note account-contact" id="account-contact" hidden>We’ll use the contact details in <a href="/account/#profile">your profile</a>.</p>
+              <button class="button button-primary reserve-submit" type="submit">Request a Table <svg class="icon"><use href="#arrow"/></svg></button>
             </fieldset>
-            <p class="reservation-note" id="reservation-note">Booking demo. No reservation is sent.</p>
+            <p class="reservation-note" id="reservation-note">Online reservations require the running website. You can also <a href="tel:+17185550142" data-phone-link>call to book</a>.</p>
             <p id="reservation-result" class="reservation-result" role="status"></p>
-            <noscript><p class="reservation-note">Enable JavaScript to use the reservation preview.</p></noscript>
+            <noscript><p class="reservation-note">Enable JavaScript to submit a reservation request.</p></noscript>
           </form>
           <p class="large-party">Party of 7 or more? <a href="tel:+17185550142" data-phone-link>Give us a call</a>.</p>
         </div>

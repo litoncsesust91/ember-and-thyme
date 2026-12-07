@@ -1,18 +1,15 @@
-import { randomBytes, randomUUID, scrypt, timingSafeEqual } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { promisify } from "node:util";
+import { dummySecret, isLoginPassword, passwordMatches, passwordSecret } from "./passwords.mjs";
 import { atomicWrite, RequestError } from "./storage.mjs";
 
-const deriveKey = promisify(scrypt);
-const scryptOptions = { N: 32768, r: 8, p: 3, maxmem: 64 * 1024 * 1024 };
 const permissions = {
   admin: { editWebsite: true, editMenu: true, manageTeam: true },
   manager: { editWebsite: true, editMenu: true, manageTeam: false },
   supervisor: { editWebsite: false, editMenu: true, manageTeam: false },
   staff: { editWebsite: false, editMenu: false, manageTeam: false },
 };
-const dummySecret = { salt: randomBytes(16).toString("hex"), key: randomBytes(64).toString("hex") };
 const usernamePattern = /^[a-z0-9][a-z0-9._-]{2,31}$/;
 const uuidPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
@@ -22,22 +19,6 @@ function normalizeUsername(value) {
 
 function validateRole(role) {
   if (typeof role !== "string" || !Object.hasOwn(permissions, role)) throw new RequestError(400, "Choose a valid role.");
-}
-
-function isLoginPassword(password) {
-  return typeof password === "string" && password.length > 0 && password.length <= 512;
-}
-
-async function passwordSecret(password) {
-  if (!isLoginPassword(password) || password.length < 12) throw new RequestError(400, "Use a password between 12 and 512 characters.");
-  const salt = randomBytes(16);
-  const key = await deriveKey(password, salt, 64, scryptOptions);
-  return { salt: salt.toString("hex"), key: key.toString("hex") };
-}
-
-async function passwordMatches(password, secret) {
-  const key = await deriveKey(password, Buffer.from(secret.salt, "hex"), 64, scryptOptions);
-  return timingSafeEqual(key, Buffer.from(secret.key, "hex"));
 }
 
 async function newAccount(username, role, password) {

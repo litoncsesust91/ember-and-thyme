@@ -1,71 +1,9 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
-import { once } from "node:events";
-import { existsSync } from "node:fs";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
-import { fileURLToPath } from "node:url";
 import { openContentStore } from "../content-store.mjs";
-
-const serverFile = fileURLToPath(new URL("../server.mjs", import.meta.url));
-const password = "local-test-password";
-
-async function testDirectory(t) {
-  const harnessTemp = join(tmpdir(), "opencode");
-  const parent = existsSync(harnessTemp) ? harnessTemp : tmpdir();
-  const directory = await mkdtemp(join(parent, "ember-test-"));
-  let running;
-  t.after(async () => {
-    await running?.stop();
-    await rm(directory, { recursive: true, force: true });
-  });
-  return {
-    directory,
-    async start(siteUrl = "") {
-      await running?.stop();
-      running = await startServer(directory, siteUrl);
-      return running.origin;
-    },
-  };
-}
-
-async function startServer(directory, siteUrl) {
-  const child = spawn(process.execPath, [serverFile], {
-    env: { ...process.env, DATA_DIR: directory, HOST: "127.0.0.1", PORT: "0", ADMIN_PASSWORD: password, SECURE_COOKIES: "0", SITE_URL: siteUrl },
-    stdio: ["ignore", "pipe", "pipe"],
-  });
-  const closed = once(child, "close");
-  let output = "";
-  child.stderr.on("data", (chunk) => { output += chunk; });
-  async function stop() {
-    child.kill();
-    await closed;
-  }
-  try {
-    const origin = await new Promise((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error(`Server failed to start: ${output}`)), 5000);
-      child.stdout.on("data", (chunk) => {
-        output += chunk;
-        const url = /Restaurant: (http:\/\/127\.0\.0\.1:\d+)/.exec(output)?.[1];
-        if (url) {
-          clearTimeout(timer);
-          resolve(url);
-        }
-      });
-      child.once("error", reject);
-      child.once("close", () => {
-        clearTimeout(timer);
-        reject(new Error(`Server stopped: ${output}`));
-      });
-    });
-    return { origin, stop };
-  } catch (error) {
-    await stop();
-    throw error;
-  }
-}
+import { adminPassword as password, testDirectory } from "../test-support/server.mjs";
 
 function submit(method, data, cookie, origin) {
   return {

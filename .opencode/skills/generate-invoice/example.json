@@ -1,0 +1,13 @@
+{
+  "number": "SAMPLE-001",
+  "issuedOn": "2026-12-07",
+  "dueOn": "2026-12-21",
+  "issuer": "Ember & Thyme\nExample billing address\nbilling@example.com",
+  "customer": "Example Events\nExample customer billing address",
+  "items": [
+    { "description": "Private dining dinner", "quantity": 12, "unitPrice": "75.00" },
+    { "description": "Dessert service", "quantity": 12, "unitPrice": "10.00" }
+  ],
+  "tax": "0.00",
+  "paymentInstructions": "Please include the invoice number with your payment."
+}

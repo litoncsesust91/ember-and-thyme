@@ -511,6 +511,13 @@ h2 {
 .reservation-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .form-fields { display: grid; grid-template-columns: minmax(0, 1.1fr) repeat(2, minmax(0, .85fr)); gap: 10px; }
 .form-fields label { display: grid; gap: 5px; font-size: 13px; font-weight: 800; }
+.reservation-form .guest-contact { margin-top: 16px; }
+.guest-contact legend { font-weight: 800; }
+.guest-contact .reservation-note { margin: 4px 0 8px; }
+.contact-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.contact-name { grid-column: 1 / -1; }
+.reservation-form .account-contact { margin-top: 16px; }
+.guest-contact a, .account-contact a { text-decoration: underline; text-underline-offset: .15em; }
 .form-fields select, .form-fields input {
   width: 100%;
   min-width: 0;
@@ -592,6 +599,8 @@ h2 {
 .back-to-top { display: flex; align-items: center; gap: 6px; font-weight: 800; }
 
 @media (max-width: 920px) {
+  .header-inner { gap: 12px; }
+  .site-nav { gap: 14px; }
   .quick-item { gap: 9px; }
   .quick-arrow { display: none; }
   .quick-item { grid-template-columns: auto 1fr; }

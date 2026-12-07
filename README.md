@@ -11,6 +11,7 @@ node server.mjs
 
 - Restaurant: <http://127.0.0.1:3000>
 - About: <http://127.0.0.1:3000/about>
+- Customer account: <http://127.0.0.1:3000/account/>
 - Admin: <http://127.0.0.1:3000/admin/>
 
 Sign in as `admin` with the initial password shown on first startup. Set `ADMIN_PASSWORD` before the first start to choose that password instead (at least 12 characters). Accounts and password changes persist across restarts; setting the environment variable again does not overwrite an existing account.
@@ -37,9 +38,38 @@ The `data/` folder stores published content, uploaded photos, and account record
 
 For a hosted site, set a strong `ADMIN_PASSWORD` before setup, use HTTPS, and set `SECURE_COOKIES=1`. If using a reverse proxy, preserve the original `Host` header. The server listens on localhost by default; `HOST`, `PORT`, and `DATA_DIR` can be configured through environment variables.
 
+## Enable customer accounts and reservations
+
+Set `CUSTOMER_DATA_KEY` to a base64-encoded 32-byte secret before starting the server. Generate it once and store it in a password manager or deployment secret store. For the first local run in PowerShell:
+
+```powershell
+$env:CUSTOMER_DATA_KEY = node -p "require('node:crypto').randomBytes(32).toString('base64')"
+node server.mjs
+```
+
+Reuse the same key across restarts. The server encrypts profiles, reservations, and invoice records in `DATA_DIR/customers.enc` with AES-256-GCM and stores salted scrypt password hashes. Keep `DATA_DIR` private, run one server process per data directory, and back up the encrypted file and key separately. A fresh site without a key offers phone booking instead of accepting customer data; an existing encrypted store requires its original key to start.
+
+For production, set `SITE_URL` to the exact public HTTPS origin, set `SECURE_COOKIES=1`, and keep the Node listener accessible only through the HTTPS proxy. Keep request bodies and cookies out of proxy logs, and apply edge rate limits for sign-in and booking. The site does not accept card payments or collect card numbers.
+
+### Reservations and customer invoices
+
+- Guests give their name, email, and phone when requesting a table. Signed-in customers use their profile details and see their requests in **My Account**. Guest requests stay separate from accounts even if the email matches.
+- Admins and managers open **Reservations & invoices** from `/admin/`. Check table availability, then confirm or decline the request and contact the guest directly. The site does not send confirmation emails.
+- To publish an invoice, choose a confirmed reservation linked to an account. Verify the recipient directly and ask for the temporary billing code from **My Account → Invoices**. Paste the invoice JSON and enter the code. Only that signed-in account can download the published invoice. Customer email addresses are not verified automatically.
+
 ## Search and sharing
 
 Public pages render their published content in HTML, including the homepage menu. Set `SITE_URL` to the public origin (for example, `https://www.example.com`) to add canonical URLs, social preview images, and `/sitemap.xml`. The admin dashboard is marked `noindex`.
+
+## Generate an invoice
+
+Open this repository in OpenCode and ask: `@generate-invoice Create an invoice for a private dinner.` The skill collects the billing details and creates a printable USD invoice. Open the result in a browser to print it or save it as a PDF.
+
+To try the renderer directly with sample data:
+
+```powershell
+node .opencode/skills/generate-invoice/render.mjs .opencode/skills/generate-invoice/example.json data/invoices/SAMPLE-001.html
+```
 
 ## Test
 
