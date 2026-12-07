@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Ember &amp; Thyme — Site Admin</title>
+  <link rel="icon" href="/assets/ember.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/team.js" defer></script>
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body class="admin">
+  <header class="admin-header">
+    <div class="admin-wrap admin-topbar">
+      <a href="/admin/" class="wordmark"><img src="/assets/ember.svg" alt="" width="36" height="36"> ember &amp; thyme<span class="sr-only"> admin home</span></a>
+      <div class="admin-header-links">
+        <a href="/" class="text-link" target="_blank" rel="noopener">View website ↗</a>
+        <button type="button" class="button admin-secondary" id="logout" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+  <main class="admin-wrap">
+    <p id="boot-status" class="admin-status" role="status">Opening the editor…</p>
+    <section class="login-panel" id="login-panel" aria-labelledby="login-title" hidden>
+      <div>
+        <p class="eyebrow">Ember &amp; Thyme · Admin</p>
+        <h1 id="login-title">Behind the menu<span class="accent">.</span></h1>
+        <p>Sign in with your team account to open the restaurant dashboard.</p>
+        <form id="login-form" method="post">
+          <label class="admin-field">Username
+            <input name="username" autocomplete="username" autocapitalize="none" required maxlength="32" value="admin">
+          </label>
+          <label class="admin-field">Password
+            <input name="password" type="password" autocomplete="current-password" required maxlength="512">
+          </label>
+          <button class="button button-primary" type="submit">Sign in</button>
+          <p class="admin-status" id="login-status" role="status"></p>
+        </form>
+      </div>
+      <img src="/assets/dining-room.webp" alt="" width="940" height="1410">
+    </section>
+    <div id="dashboard" hidden>
+      <div class="admin-intro">
+        <div>
+          <p class="eyebrow">Ember &amp; Thyme · Dashboard</p>
+          <h1>Website editor<span class="accent">.</span></h1>
+          <p id="editor-intro"></p>
+        </div>
+        <span class="site-indicator"><span></span><strong id="viewer-badge"></strong></span>
+      </div>
+      <div class="admin-layout">
+        <nav class="admin-section-nav" aria-label="Editor sections">
+          <a href="#site-copy"><span>01</span> Website copy &amp; photos</a>
+          <a href="#categories"><span>02</span> Menu categories</a>
+          <a href="#dishes"><span>03</span> Dishes</a>
+          <a href="#team" id="team-link" hidden>Team accounts</a>
+          <a href="#my-account">My account</a>
+        </nav>
+        <div class="editor-workspace">
+        <form id="editor" novalidate>
+          <fieldset id="editor-fields">
+            <legend class="sr-only">Restaurant content</legend>
+            <section id="site-copy" class="editor-panel" aria-labelledby="copy-title">
+              <div class="panel-heading">
+                <div><h2 id="copy-title">Website copy &amp; photos</h2><p id="copy-intro">Change the public headings, descriptions, images, and contact details.</p></div>
+              </div>
+              <fieldset id="copy-fields" class="editor-list inner-fields">
+                <legend class="sr-only">Website copy and photos</legend>
+                <div id="copy-groups" class="editor-list"></div>
+              </fieldset>
+            </section>
+            <section id="categories" class="editor-panel" aria-labelledby="categories-title">
+              <div class="panel-heading">
+                <div><h2 id="categories-title">Menu categories</h2><p id="category-intro">Rename the menu tabs or add a category.</p></div>
+                <button class="button admin-secondary" id="add-category" type="button">+ Category</button>
+              </div>
+              <div id="category-fields" class="editor-list"></div>
+            </section>
+            <section id="dishes" class="editor-panel" aria-labelledby="dishes-title">
+              <div class="panel-heading">
+                <div><h2 id="dishes-title">Dishes <span class="dish-count" id="dish-count"></span></h2><p id="dish-intro">Set a publish date to schedule a dish. Leave it blank to show the dish immediately.</p></div>
+                <button class="button admin-secondary" id="add-dish" type="button">+ Dish</button>
+              </div>
+              <div id="dish-fields" class="editor-list"></div>
+            </section>
+          </fieldset>
+          <div class="editor-actions" id="editor-actions">
+            <p class="admin-status" id="editor-status" role="status"></p>
+            <button class="button button-primary" id="save" type="submit" disabled>Publish changes</button>
+          </div>
+        </form>
+        <section id="team" class="editor-panel" aria-labelledby="team-title" hidden>
+          <div class="panel-heading">
+            <div><h2 id="team-title">Team accounts</h2><p>Create accounts, assign roles, or deactivate access.</p></div>
+            <button type="button" class="button admin-secondary" id="refresh-team">Refresh list</button>
+          </div>
+          <details class="edit-group" id="new-account-group">
+            <summary><span>Add an account</span></summary>
+            <form id="new-account" method="post">
+              <fieldset class="edit-group-body inner-fields">
+                <legend class="sr-only">New team account</legend>
+                <label class="admin-field">Username
+                  <input name="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{2,31}" autocapitalize="none" autocomplete="off">
+                </label>
+                <label class="admin-field">Role<select name="role"></select></label>
+                <label class="admin-field wide-field">Initial password
+                  <input name="password" type="password" required minlength="12" maxlength="512" autocomplete="new-password">
+                </label>
+                <div class="wide-field team-actions">
+                  <button type="submit" class="button button-primary">Create account</button>
+                  <p class="admin-status" id="new-account-status" role="status"></p>
+                </div>
+              </fieldset>
+            </form>
+          </details>
+          <p class="admin-status team-status" id="team-status" role="status"></p>
+          <div id="team-list" class="editor-list"></div>
+        </section>
+        <section id="my-account" class="editor-panel" aria-labelledby="account-title">
+          <div class="panel-heading">
+            <div><h2 id="account-title">My account</h2><p id="account-description"></p></div>
+          </div>
+          <details class="edit-group" id="my-password-group">
+            <summary><span>Change my password</span></summary>
+            <form id="my-password" method="post">
+              <fieldset class="edit-group-body inner-fields">
+                <legend class="sr-only">Change password</legend>
+                <label class="admin-field wide-field">Current password
+                  <input name="currentPassword" type="password" autocomplete="current-password" maxlength="512" required>
+                </label>
+                <label class="admin-field">New password
+                  <input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="512" required>
+                </label>
+                <label class="admin-field">Confirm new password
+                  <input name="confirmation" type="password" autocomplete="new-password" minlength="12" maxlength="512" required>
+                </label>
+                <div class="wide-field team-actions">
+                  <button type="submit" class="button button-primary">Change password</button>
+                  <p class="admin-status" id="password-status" role="status"></p>
+                </div>
+              </fieldset>
+            </form>
+          </details>
+        </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

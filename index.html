@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ember & Thyme is a Brooklyn neighborhood kitchen serving seasonal plates, wood-fired favorites, and something good to drink.">
+  <meta name="theme-color" content="#faf7f1">
+  <title>Ember &amp; Thyme — Neighborhood Kitchen, Brooklyn</title>
+  <link rel="icon" href="assets/ember.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="content.js" defer></script>
+  <script src="restaurant.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="flame" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M13.1 1.8c.9 4.6-1.3 6.5-2.9 8.1C8.5 11.6 8 13 8.4 14.5c-1.7-.7-2.5-2.2-2.3-4.1-2.1 2-3.1 4.1-2.7 6.6.6 3.8 4.2 5.5 8.6 5.5 4.7 0 8.3-2.8 8.3-7.3 0-3.2-1.8-5.9-4.2-7.8.4 2.3-.1 3.8-1.2 4.6 1-4-.2-7.7-1.8-10.2Zm-.8 12.4c.5 2.1 2.6 2.5 2.6 4.5 0 1.4-1.2 2.4-2.8 2.4-1.7 0-2.8-1-2.8-2.5 0-1.7 1.4-2.7 3-4.4Z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M4.5 12h14m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+    </symbol>
+    <symbol id="arrow-up-right" viewBox="0 0 24 24">
+      <path d="M6 18 18 6M8 6h10v10"/>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>
+    </symbol>
+    <symbol id="clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.4 2"/>
+    </symbol>
+    <symbol id="phone" viewBox="0 0 24 24">
+      <path d="M7.2 3.6 9.7 8l-2 2a14 14 0 0 0 6.3 6.3l2-2 4.4 2.5v2.5a1.7 1.7 0 0 1-1.9 1.7A17.5 17.5 0 0 1 3 5.5a1.7 1.7 0 0 1 1.7-1.9h2.5Z"/>
+    </symbol>
+    <symbol id="calendar" viewBox="0 0 24 24">
+      <rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4m9-4v4M4 10h16m-11 5h6"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 24 24">
+      <path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/>
+    </symbol>
+    <symbol id="hamburger" viewBox="0 0 24 24">
+      <path d="M4 8h16M4 16h16"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="up" viewBox="0 0 24 24">
+      <path d="M12 20V4m-6 6 6-6 6 6"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="wordmark">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#flame"/></svg></span>
+        <span>ember<span class="ampersand">&amp;</span>thyme<span class="brand-period">.</span></span>
+        <span class="sr-only"> home</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#menu">Menu</a>
+        <a href="#new-dishes">New Dishes</a>
+        <a href="#visit">Hours &amp; Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-primary header-book" href="#reservation">Reserve a Table <svg class="icon"><use href="#arrow-up-right"/></svg></a>
+        <button type="button" class="nav-toggle" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false" hidden>
+          <svg class="icon toggle-open"><use href="#hamburger"/></svg>
+          <svg class="icon toggle-close"><use href="#close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <picture class="hero-photo">
+        <source media="(max-width: 700px)" srcset="assets/table-small.webp">
+        <img src="assets/table-wide.webp" alt="" data-image="hero" width="1920" height="1280" fetchpriority="high">
+      </picture>
+      <div class="hero-content">
+        <p class="hero-label"><span></span> <b data-copy="heroLabel">A neighborhood kitchen</b></p>
+        <h1 id="hero-title"><span data-copy="heroHeading">Good food.</span><br><em data-copy="heroAccent">Better company.</em></h1>
+        <p class="hero-description" data-copy="heroDescription">Seasonal plates, a wood-fired kitchen, and always room for one more.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#menu">Explore the Menu <svg class="icon"><use href="#arrow"/></svg></a>
+          <a class="button button-outline" href="#reservation"><svg class="icon"><use href="#calendar"/></svg> Book a Table</a>
+        </div>
+      </div>
+      <div class="hero-location"><svg class="icon"><use href="#pin"/></svg> <span data-copy="heroLocation">Williamsburg, Brooklyn</span></div>
+    </section>
+
+    <div class="wrap quick-info" aria-label="Restaurant at a glance">
+      <a class="quick-item" href="#contact">
+        <span class="icon-tile"><svg class="icon"><use href="#pin"/></svg></span>
+        <span><strong>Find us</strong><span data-contact="shortAddress">82 Wythe Ave, Brooklyn</span></span>
+        <svg class="icon quick-arrow"><use href="#arrow-up-right"/></svg>
+      </a>
+      <a class="quick-item" href="#opening-hours">
+        <span class="icon-tile"><svg class="icon"><use href="#clock"/></svg></span>
+        <span><strong>Opening hours</strong><span>Tuesday–Sunday evenings</span></span>
+        <svg class="icon quick-arrow"><use href="#arrow-up-right"/></svg>
+      </a>
+      <a class="quick-item" href="tel:+17185550142" data-phone-link>
+        <span class="icon-tile"><svg class="icon"><use href="#phone"/></svg></span>
+        <span><strong>Give us a call</strong><span data-contact="phone">(718) 555-0142</span></span>
+        <svg class="icon quick-arrow"><use href="#arrow-up-right"/></svg>
+      </a>
+    </div>
+
+    <section class="wrap section specials" id="new-dishes" aria-labelledby="specials-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><svg class="icon"><use href="#spark"/></svg> Fresh from the kitchen</p>
+          <h2 id="specials-title"><span data-copy="featuredHeading">New on the menu</span><span class="accent">.</span></h2>
+          <p data-copy="featuredDescription">Meet the latest additions, made with what’s good right now.</p>
+        </div>
+        <a href="#menu" class="text-link">View full menu <svg class="icon"><use href="#arrow-up-right"/></svg></a>
+      </div>
+
+      <div class="dish-grid"></div>
+      <p class="menu-note" id="featured-empty" hidden>New dishes are coming soon.</p>
+      <template id="featured-dish">
+        <article class="dish-card">
+          <div class="dish-photo">
+            <img alt="" loading="lazy" hidden>
+            <svg class="icon dish-placeholder" aria-hidden="true"><use href="#flame"/></svg>
+            <span class="dish-badge">New</span>
+          </div>
+          <div class="dish-details">
+            <div class="dish-title"><h3></h3><span></span></div>
+            <p></p>
+            <time class="dish-date" hidden></time>
+          </div>
+        </article>
+      </template>
+    </section>
+
+    <section class="menu-section" id="menu" aria-labelledby="menu-title">
+      <div class="wrap section menu-inner">
+        <div class="section-heading centered">
+          <div>
+            <p class="eyebrow"><svg class="icon"><use href="#flame"/></svg> <span data-copy="menuLabel">The dinner menu</span></p>
+            <h2 id="menu-title"><span data-copy="menuHeading">At the table</span><span class="accent">.</span></h2>
+            <p data-copy="menuDescription">Start with something to share and see where the night takes you.</p>
+          </div>
+        </div>
+        <div class="menu-tabs" role="tablist" aria-label="Menu categories" hidden></div>
+        <div class="menu-panels"></div>
+        <template id="menu-dish"><li><img alt="" loading="lazy" hidden><h3></h3><span class="menu-price"></span><p></p></li></template>
+        <noscript><p class="menu-note">Enable JavaScript to view the latest menu.</p></noscript>
+        <p class="menu-note" data-copy="menuNote">Have an allergy or dietary restriction? Just let us know.</p>
+      </div>
+    </section>
+
+    <section class="wrap section reservation" id="reservation" aria-labelledby="reservation-title">
+      <div class="reservation-card">
+        <div class="reservation-photo">
+          <img src="assets/dining-room.webp" data-image="diningRoom" alt="A candlelit dining room with a table set for dinner" width="940" height="1410" loading="lazy">
+          <p><span></span> <b data-copy="diningCaption">The dining room</b></p>
+        </div>
+        <div class="reservation-content">
+          <p class="eyebrow"><svg class="icon"><use href="#calendar"/></svg> Reservations</p>
+          <h2 id="reservation-title"><span data-copy="reservationHeading">Come on in</span><span class="accent">.</span></h2>
+          <p data-copy="reservationDescription">Pull up a chair for a quick bite or settle in for the whole evening.</p>
+
+          <form class="reservation-form" aria-describedby="reservation-note">
+            <fieldset id="reservation-fields" disabled>
+              <legend class="sr-only">Choose your table</legend>
+              <div class="form-fields">
+                <label for="date">Date
+                  <input id="date" name="date" type="date" required>
+                </label>
+                <label for="guests">Guests
+                  <select id="guests" name="guests">
+                    <option value="1">1 guest</option>
+                    <option value="2" selected>2 guests</option>
+                    <option value="3">3 guests</option>
+                    <option value="4">4 guests</option>
+                    <option value="5">5 guests</option>
+                    <option value="6">6 guests</option>
+                  </select>
+                </label>
+                <label for="time">Time
+                  <select id="time" name="time" aria-describedby="slot-note" required>
+                    <option value="">Pick a date</option>
+                  </select>
+                </label>
+              </div>
+              <p id="slot-note" class="slot-note" aria-live="polite"></p>
+              <button class="button button-primary reserve-submit" type="submit">Preview Reservation <svg class="icon"><use href="#arrow"/></svg></button>
+            </fieldset>
+            <p class="reservation-note" id="reservation-note">Booking demo. No reservation is sent.</p>
+            <p id="reservation-result" class="reservation-result" role="status"></p>
+            <noscript><p class="reservation-note">Enable JavaScript to use the reservation preview.</p></noscript>
+          </form>
+          <p class="large-party">Party of 7 or more? <a href="tel:+17185550142" data-phone-link>Give us a call</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section visit" id="visit" aria-labelledby="visit-title">
+      <div class="visit-intro">
+        <p class="eyebrow"><svg class="icon"><use href="#pin"/></svg> Visit us</p>
+        <h2 id="visit-title"><span data-copy="visitHeading">See you soon</span><span class="accent">.</span></h2>
+        <p data-copy="visitDescription">Find us on Wythe Avenue in Williamsburg, Brooklyn.</p>
+      </div>
+      <div class="visit-card" id="opening-hours">
+        <span class="icon-tile"><svg class="icon"><use href="#clock"/></svg></span>
+        <h3>Opening Hours</h3>
+        <dl class="hours">
+          <div><dt>Tue–Thu</dt><dd>5–10 pm</dd></div>
+          <div><dt>Fri–Sat</dt><dd>5–11 pm</dd></div>
+          <div><dt>Sunday</dt><dd>4–9 pm</dd></div>
+          <div><dt>Monday</dt><dd>Closed</dd></div>
+        </dl>
+      </div>
+      <div class="visit-card" id="contact">
+        <span class="icon-tile"><svg class="icon"><use href="#phone"/></svg></span>
+        <h3>Get in Touch</h3>
+        <address>
+          <span><span data-contact="street">82 Wythe Avenue</span><br><span data-contact="city">Brooklyn, NY 11249</span></span>
+          <a href="tel:+17185550142" data-phone-link data-contact="phone">(718) 555-0142</a>
+          <a href="mailto:hello@emberandthyme.example" data-contact="email">hello@emberandthyme.example</a>
+        </address>
+        <a class="text-link" data-directions href="https://www.google.com/maps/search/?api=1&amp;query=82+Wythe+Avenue+Brooklyn+NY+11249">Get directions <svg class="icon"><use href="#arrow-up-right"/></svg></a>
+      </div>
+      <iframe
+        class="visit-map"
+        title="Google Map of 82 Wythe Avenue, Brooklyn"
+        src="https://maps.google.com/maps?q=82+Wythe+Avenue,+Brooklyn,+NY+11249&amp;z=16&amp;output=embed"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <svg class="footer-art" viewBox="0 0 24 24" aria-hidden="true"><use href="#flame"/></svg>
+    <div class="wrap footer-inner">
+      <div class="footer-main">
+        <div class="footer-about">
+          <a href="#top" class="wordmark">
+            <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#flame"/></svg></span>
+            <span>ember<span class="ampersand">&amp;</span>thyme<span class="brand-period">.</span></span>
+            <span class="sr-only"> home</span>
+          </a>
+          <p data-copy="footerDescription">A neighborhood kitchen for good food and long evenings in Brooklyn.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <h2>Explore</h2>
+          <a href="#menu">Dinner Menu</a>
+          <a href="#new-dishes">New Dishes</a>
+          <a href="#visit">Hours &amp; Contact</a>
+        </nav>
+        <div class="footer-booking">
+          <h2>Join us for dinner</h2>
+          <p data-copy="footerBooking">Tuesday–Sunday in Williamsburg.</p>
+          <a class="button button-primary" href="#reservation">Reserve a Table <svg class="icon"><use href="#arrow-up-right"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <small>&copy; <span id="year">2026</span> Ember &amp; Thyme</small>
+        <a href="#top" class="back-to-top">Back to top <svg class="icon"><use href="#up"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
