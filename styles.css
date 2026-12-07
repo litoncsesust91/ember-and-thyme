@@ -17,6 +17,7 @@
   --accent-hover: #8d2e17;
   --peach: #ffae83;
   --radius: 22px;
+  --content-width: 1296px;
   --gutter: clamp(20px, 5vw, 72px);
   font-family: Manrope, "Segoe UI", sans-serif;
   font-size: 16px;
@@ -39,7 +40,7 @@ img { display: block; max-width: 100%; }
 ::selection { background: #f0bea5; color: var(--ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-.wrap { width: min(100% - 2 * var(--gutter), 1296px); margin-inline: auto; }
+.wrap { width: min(100% - 2 * var(--gutter), var(--content-width)); margin-inline: auto; }
 .section { padding-block: clamp(64px, 7vw, 108px); }
 [data-copy], [data-contact], .dish-title h3, .menu-list h4, .menu-tabs button { overflow-wrap: anywhere; }
 .icon-library { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -159,7 +160,6 @@ img { display: block; max-width: 100%; }
   align-items: center;
   min-height: clamp(480px, 40vw, 560px);
   overflow: hidden;
-  border-radius: var(--radius);
   background: #39271b;
   color: #fffaf2;
 }
@@ -173,7 +173,7 @@ img { display: block; max-width: 100%; }
     linear-gradient(0deg, #160c0870, transparent 37%),
     linear-gradient(90deg, #1b110de8 0%, #21140dda 22%, #25160eb5 40%, #24160e48 67%, #21150d0c 100%);
 }
-.hero-content { width: 100%; padding: 54px clamp(32px, 5.3vw, 78px) 64px; animation: arrive .65s ease-out both; }
+.hero-content { padding-block: 54px 64px; animation: arrive .65s ease-out both; }
 @keyframes arrive {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
@@ -218,8 +218,9 @@ h1 em { color: var(--peach); font-style: normal; }
 .hero :focus-visible, .site-footer :focus-visible { outline-color: var(--peach); }
 .hero-location {
   position: absolute;
-  right: 29px;
+  right: max(var(--gutter), calc((100% - var(--content-width)) / 2));
   bottom: 25px;
+  max-width: calc(100% - 2 * var(--gutter));
   display: flex;
   align-items: center;
   gap: 7px;
@@ -441,19 +442,27 @@ h2 {
 }
 .about-hero {
   display: grid;
-  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   min-height: clamp(405px, 39vw, 550px);
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
   background: #f3e9de;
 }
-.about-hero-content { align-self: center; padding: clamp(24px, 5vw, 72px); animation: arrive .65s ease-out both; }
+.about-hero-layout {
+  display: grid;
+  grid-area: 1 / 1 / 2 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+}
+.about-hero-content {
+  padding-block: clamp(24px, 5vw, 72px);
+  padding-inline-end: clamp(20px, 5vw, 72px);
+  animation: arrive .65s ease-out both;
+}
 .about-hero h1 em { color: var(--accent); }
 .about-hero .eyebrow { margin-bottom: 18px; }
 .about-hero .button { margin-top: 23px; }
-.about-hero-photo { aspect-ratio: auto; border-radius: 0; }
-.about-hero-photo img { object-position: 55% center; }
+.about-hero-photo { grid-area: 1 / 2 / 2 / -1; aspect-ratio: auto; border-radius: 0; }
+.about-hero-photo img { object-position: center 55%; }
 .about-kitchen-photo { aspect-ratio: 1.42; }
 .about-visit {
   display: flex;
@@ -619,7 +628,7 @@ h2 {
   .hero-photo img { object-position: 62% 55%; }
   .hero::before { background: linear-gradient(0deg, #1b110df2, #21150dd9 35%, #291b1270 65%, #21150d12); }
   .hero-content { padding-block: 55px 65px; }
-  .hero-location { right: 20px; bottom: 16px; }
+  .hero-location { bottom: 16px; }
   .quick-info { grid-template-columns: 1fr; }
   .quick-item { padding: 11px 15px; grid-template-columns: auto 1fr auto; gap: 11px; }
   .quick-item + .quick-item { border-left: 0; border-top: 1px solid var(--line); }
@@ -629,8 +638,9 @@ h2 {
   .dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .story-preview, .about-kitchen, .about-hero { grid-template-columns: 1fr; }
   .about-hero { min-height: 0; }
-  .about-hero-content { padding-block: 32px; }
-  .about-hero-photo { aspect-ratio: 1.55; }
+  .about-hero-layout { grid-area: auto; grid-template-columns: minmax(0, 1fr); }
+  .about-hero-content { padding: 32px 0; }
+  .about-hero-photo { grid-area: auto; aspect-ratio: 1.55; }
   .about-visit { align-items: start; flex-direction: column; }
   .reservation-card { grid-template-columns: 1fr; }
   .reservation-photo { min-height: 245px; }
@@ -648,15 +658,14 @@ h2 {
   .brand-mark .icon { width: 20px; height: 20px; }
   .header-book { padding-inline: 9px; font-size: 11px; }
   .header-book .icon { display: none; }
-  .hero { border-radius: 17px; min-height: 480px; }
-  .hero-content { padding-inline: 20px; }
+  .hero { min-height: 480px; }
   h1 { font-size: clamp(32px, 10.3vw, 49px); }
   .hero-actions { gap: 7px; margin-top: 20px; }
   .hero-actions .button { min-height: 44px; padding-inline: 10px; font-size: 12px; }
   .hero-actions .button .icon { width: 15px; height: 15px; }
   .hero-description { max-width: 280px; margin-top: 16px; }
   .hero-label { margin-bottom: 13px; }
-  .hero-location { right: 12px; bottom: 12px; }
+  .hero-location { bottom: 12px; }
   .section-heading { align-items: start; flex-direction: column; gap: 10px; margin-bottom: 21px; }
   .centered { align-items: center; }
   .dish-grid, .menu-list, .visit { grid-template-columns: 1fr; }

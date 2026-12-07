@@ -40,6 +40,8 @@ const restaurantContent = {
     diningRoom: { src: "assets/dining-room.webp", alt: "A candlelit dining room with a table set for dinner" },
     // Filip Rankovic Grobgaard: https://unsplash.com/photos/2febX043dTg
     aboutTable: { src: "assets/about-table.webp", alt: "Friends raising glasses over a candlelit dinner table" },
+    // Romain Gal: https://unsplash.com/photos/UEjjO-aJtZ8
+    aboutHero: { src: "assets/about-hero.webp", alt: "Guests sharing dinner at a long candlelit restaurant table" },
     // engin akyurt: https://unsplash.com/photos/BQSFv7b47CU
     aboutKitchen: { src: "assets/about-kitchen.webp", alt: "A cook carrying grilled steak on a wooden serving board" },
   },
